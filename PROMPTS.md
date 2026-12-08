@@ -6,11 +6,12 @@ Use these three prompts sequentially to take **Queinb** from raw product vision 
 
 ## Prompt 1: Product Description Page (`PDP.md`)
 
-> **When to use:** At the very start, when you have the vision for Queinb in your head and want a crisp, accurate product spec before touching UX or code.  
-> **Input:** Your raw idea/notes + `PDP.md`  
-> **Output:** A complete, approved `PDP.md`
+> **When to use:** At the very start, when you have the vision for Queinb in your head and want a crisp, accurate product spec before touching UX or code.
 
-```text
+- **Input:** Your raw idea/notes + `PDP.md`
+- **Output:** A complete, approved `PDP.md`
+
+```
 You are my Product Strategist helping me define Queinb using the backbone in PDP.md.
 
 Here is my raw vision for Queinb:
@@ -29,11 +30,12 @@ Your rules:
 
 ## Prompt 2: User Experience Plan (`UEP.md`)
 
-> **When to use:** Only after you are satisfied with `PDP.md` and mark it `APPROVED`.  
-> **Input:** Approved `PDP.md` + `UEP.md`  
-> **Output:** A complete, approved `UEP.md`
+> **When to use:** Only after you are satisfied with `PDP.md` and mark it `APPROVED`.
 
-```text
+- **Input:** Approved `PDP.md` + `UEP.md`
+- **Output:** A complete, approved `UEP.md`
+
+```
 You are my Principal Product Designer translating our approved PDP.md for Queinb into a complete User Experience Plan in UEP.md.
 
 Your rules:
@@ -53,11 +55,12 @@ Your rules:
 
 ## Prompt 3: Project Plan & Parallel Agent Blueprint (`PROJECT_PLAN.md`)
 
-> **When to use:** After both `PDP.md` and `UEP.md` are `APPROVED`, right before starting code generation.  
-> **Input:** Approved `PDP.md` + Approved `UEP.md` + `PROJECT_PLAN.md`  
-> **Output:** A confirmed `PROJECT_PLAN.md` ready for parallel agent execution
+> **When to use:** After both `PDP.md` and `UEP.md` are `APPROVED`, right before starting code generation.
 
-```text
+- **Input:** Approved `PDP.md` + Approved `UEP.md` + `PROJECT_PLAN.md`
+- **Output:** A confirmed `PROJECT_PLAN.md` ready for parallel agent execution
+
+```
 You are my Principal Systems Architect translating our approved PDP.md and UEP.md for Queinb into an execution-ready Project Plan in PROJECT_PLAN.md.
 
 My preferences/constraints for tech stack or timeline (optional):
