@@ -1,12 +1,12 @@
 # Queinb — UI Guidelines & Material Design 3 System
 
-> **Purpose:** Define the visual language, Material Design 3 (M3) color system, typography, elevation, shape, and component conventions shared across the Chrome extension (`S1`, `S6`) and the full-tab web dashboard (`S2`–`S6`).
+> **Purpose:** Define the visual language, Material Design 3 (M3) color system, typography, elevation, shape, and component conventions shared across the Chrome extension (`S1`, `S5`) and the full-tab web dashboard (`S2`–`S5`).
 
 - **Upstream Sources:** `PDP.md` (`APPROVED`) + `UEP.md` (`APPROVED`)
 - **Design System:** **Material Design 3 (M3)** — pure white Notion/Google-style workspace canvas (`#FFFFFF`) with a restrained, harmonized four-hue palette inspired by **Laotech Labs** (Cobalt Azure, Botanical Emerald, Warm Saffron, and Rose-Crimson) rather than literal saturated logo colors.
 - **Visual Discipline (90 / 8 / 2 Rule):**
-  - **90% Pure White & Cool Alabaster Neutrals (`#FFFFFF`, `#F8F9FA`, `#17191E`, `#E6E8EE`)** so 3–5 line Bookmark Cards read effortlessly like Notion or Google Docs.
-  - **8% Whisper-Soft Tinted Containers (`#EDF4FF`, `#E8F7F0`, `#FFF8E6`)** for pills, active rail selection, and callouts.
+  - **90% Pure White & Cool Alabaster Neutrals (`#FFFFFF`, `#F8F9FA`, `#17191E`, `#E6E8EE`)** so Bookmark Cards and `User Insight` copy read effortlessly like Notion or Google Docs.
+  - **8% Whisper-Soft Tinted Containers (`#EDF4FF`, `#E8F7F0`, `#FFF8E6`)** for pills, active rail selection, and insight callouts.
   - **2% Focused Chromatic Accents (`#1B6EF3`, `#10855B`, `#E8A817`, `#C92A4A`)** reserved strictly for primary actions, live capture signals, personal insights, and alerts.
 
 ---
@@ -20,7 +20,7 @@ A logo mark relies on high-saturation primaries to stand out at small sizes, whe
 | Logo Inspiration | Evolved UI Hue | Design Rationale | M3 Role |
 | --- | --- | --- | --- |
 | **Blue Petal** | **Editorial Cobalt-Azure** (`#1B6EF3`) | Deeper, more authoritative than cyan-sky; pairs cleanly with `#FFFFFF` like modern Google Workspace | `primary` (Primary CTAs, active nav, `Project-level` badges) |
-| **Green Petal** | **Botanical Sage-Emerald** (`#10855B`) | Tempered from neon green into a calm teal-emerald; communicates "actively capturing" without visual noise | `secondary` (Active capture, `Email Group` sharing, Notion success) |
+| **Green Petal** | **Botanical Sage-Emerald** (`#10855B`) | Tempered from neon green into a calm teal-emerald; communicates "actively capturing" without visual noise | `secondary` (Active capture, `Email Group` sharing) |
 | **Gold Petal** | **Warm Saffron-Amber** (`#A66008` / `#E8A817`) | Softened into warm editorial highlighter ink; makes `User Insight` callouts feel natural on white paper | `tertiary` (`User Insight` accent, highlights, `Public` badge) |
 | **Crimson Petal** | **Velvet Rose-Crimson** (`#C92A4A`) | Refined from stark scarlet into a composed rose-crimson for clear, non-jarring validation and destructive states | `error` (Validation, failed sync/export, delete actions) |
 | **Charcoal & White** | **Soft Carbon (`#17191E`) on Pure White (`#FFFFFF`)** | Softened slightly from pure black to reduce halation while keeping crisp contrast on `#FFFFFF` | `onSurface` & `surface` |
@@ -29,28 +29,28 @@ A logo mark relies on high-saturation primaries to stand out at small sizes, whe
 
 | M3 Token Role | Hex | Contrast / Usage in Queinb |
 | --- | --- | --- |
-| `primary` | `#1B6EF3` | Primary CTAs (**Save Bookmark**, **Export Cards**, **Sign In**), active links, focus rings |
+| `primary` | `#1B6EF3` | Primary CTAs (**Save Bookmark**, **Sign In**, **Share**), active links, focus rings |
 | `onPrimary` | `#FFFFFF` | Text/icons on `primary` buttons |
 | `primaryContainer` | `#EDF4FF` | Selected `Theme`/`Project` pill, active left-rail item, `Project-level` badge fill |
 | `onPrimaryContainer` | `#0B3B8C` | Text/icons inside `primaryContainer` |
 | `secondary` | `#10855B` | Collaborative accents, `Private (Email Groups)` icon/text, active capture indicator |
 | `onSecondary` | `#FFFFFF` | Text/icons on `secondary` |
-| `secondaryContainer` | `#E8F7F0` | Active `Capturing` status pill, collaborator invite chips, Notion export success banner |
+| `secondaryContainer` | `#E8F7F0` | Active `Capturing` status pill, collaborator invite chips |
 | `onSecondaryContainer` | `#0A4B33` | Text/icons inside `secondaryContainer` |
 | `tertiary` | `#A66008` | `User Insight` label/icon, `Public` badge text/icon |
 | `onTertiary` | `#FFFFFF` | Text/icons on `tertiary` |
 | `tertiaryContainer` | `#FFF8E6` | Highlighted quote wash, `User Insight` tint, `Public` project chip background |
 | `onTertiaryContainer` | `#5C3400` | Text/icons inside `tertiaryContainer` |
-| `error` | `#C92A4A` | Failed save/export alerts, invalid email/domain validation, destructive confirm actions |
+| `error` | `#C92A4A` | Failed save/load alerts, invalid email/domain validation, destructive confirm actions |
 | `onError` | `#FFFFFF` | Text/icons on `error` |
-| `errorContainer` | `#FDF0F3` | Inline error banners (**Retry Save**, **Reconnect Notion**) |
+| `errorContainer` | `#FDF0F3` | Inline error banners (**Retry Save**, **Retry Loading**) |
 | `onErrorContainer` | `#6E1126` | Text inside `errorContainer` |
 | `background` / `surface` | `#FFFFFF` | **Pure White** full-tab dashboard (`S2`) canvas & `S1` popover background (Notion / Google style) |
 | `surfaceContainerLowest` | `#FFFFFF` | Airtable-style `Bookmark Tile` cards, form inputs |
 | `surfaceContainerLow` | `#F8F9FA` | Left navigation rail (`S2`), `S3` extended `±5` context timeline backdrop |
 | `surfaceContainer` | `#F2F4F7` | Collapsed `±5` trail pill, hover states on rail items, skeleton loaders |
 | `surfaceContainerHigh` | `#EAECEF` | Active chip backgrounds, `Private` / `Personal` neutral pills |
-| `onSurface` | `#17191E` | Card titles, 3–5 line summaries, primary readable prose |
+| `onSurface` | `#17191E` | Card titles, `User Insight` copy, primary readable prose |
 | `onSurfaceVariant` | `#5B616E` | Secondary metadata, timestamps, domain labels, helper text |
 | `outline` | `#8E95A4` | Focused input borders, outlined button strokes |
 | `outlineVariant` | `#E6E8EE` | Delicate `1px` Bookmark Card borders, section dividers, `±5` timeline connector line |
@@ -80,7 +80,7 @@ A logo mark relies on high-saturation primaries to stand out at small sizes, whe
 | `surfaceContainerLow` | `#1B1D22` | Left navigation rail, `S3` context panel |
 | `surfaceContainer` | `#22252C` | Airtable-style `Bookmark Tile` cards, `S1` popover |
 | `surfaceContainerHigh` | `#2A2E37` | Modals (`S4`, `S5`), drawers (`S3`), hover containers |
-| `onSurface` | `#F1F3F7` | Primary titles and 3–5 line summaries |
+| `onSurface` | `#F1F3F7` | Primary titles and `User Insight` copy |
 | `onSurfaceVariant` | `#A9B0BE` | URLs, timestamps, metadata |
 | `outline` | `#757C8C` | Input borders |
 | `outlineVariant` | `#2E323D` | Card borders, timeline connectors |
@@ -91,7 +91,7 @@ A logo mark relies on high-saturation primaries to stand out at small sizes, whe
 
 Per `UEP.md` accessibility rules, **color is never the sole indicator** — every status and visibility pill pairs a distinct tonal fill with an icon and explicit text label.
 
-### 2.1 Capture & Privacy States (`S1`, `S6`)
+### 2.1 Capture & Privacy States (`S1`, `S5`)
 
 | State | Container Token | Content Token | Icon + Label Example |
 | --- | --- | --- | --- |
@@ -114,8 +114,7 @@ Per `UEP.md` accessibility rules, **color is never the sole indicator** — ever
 ### 2.3 Bookmark Card Anatomy (`S2`, `S3`)
 
 - **Card Surface:** Pure white `#FFFFFF` (`surfaceContainerLowest`) in light mode with a delicate `1px solid outlineVariant` (`#E6E8EE`) border—matching the calm, crisp feel of Notion & Google Workspace—lifting subtly on hover (`#FCFDFE` + soft `M3 Level 1` shadow).
-- **3–5 Line Summary Block:** Rendered in `onSurface` (`#17191E`, `14px / 21px`), structured cleanly to 3–5 scannable lines; subtle `Drafted` / `Edited` chip in `surfaceContainer` (`#F2F4F7`).
-- **`User Insight` Callout:** `2.5px` left accent bar in **Warm Saffron (`#E8A817`)** over a whisper-soft `tertiaryContainer` (`#FFF8E6` at `60%` opacity) tint so personal takeaways read like an editorial margin note on crisp white paper.
+- **`User Insight` Body Block:** The primary body content on the card—rendered in `onSurface` (`#17191E`, `14px / 21px`) inside a soft `tertiaryContainer` (`#FFF8E6` at `60%` opacity) callout with a `2.5px` left accent bar in **Warm Saffron (`#E8A817`)** so personal takeaways read like a crisp editorial margin note on white paper. If left blank, displays a subtle `onSurfaceVariant` prompt (`"No insight added"` / `"Add insight"` for the creator).
 - **Expandable `±5` Trail Pill:** `surfaceContainerLow` (`#F8F9FA`) strip at the bottom of the card (`"3 tabs before · 2 after — Expand trail"`). Expanding reveals a vertical M3 timeline connected by `outlineVariant` (`#E6E8EE`) lines with time intervals and dwell/highlight indicators.
 
 ---
@@ -128,12 +127,12 @@ Per `UEP.md` accessibility rules, **color is never the sole indicator** — ever
 | M3 Role | Size / Line-Height | Weight | Usage |
 | --- | --- | --- | --- |
 | `headlineMedium` | `24px / 32px` | `600` | Project page title (`S2` header) |
-| `titleMedium` | `16px / 24px` | `600` | `Bookmark Tile` page title, modal/drawer headers (`S3`–`S5`), `S1` popover header |
+| `titleMedium` | `16px / 24px` | `600` | `Bookmark Tile` page title, modal/drawer headers (`S3`–`S4`), `S1` popover header |
 | `titleSmall` | `14px / 20px` | `600` | Left-rail `Theme` headings, section subheaders |
-| `bodyMedium` | `14px / 21px` | `400` | **3–5 line Context Summary**, `User Insight` copy, Settings descriptions |
+| `bodyMedium` | `14px / 21px` | `400` | **`User Insight` copy**, Settings descriptions |
 | `bodySmall` | `12px / 18px` | `400` | Expanded `±5` event snippets, helper/empty-state explanations |
 | `labelMedium` | `12px / 16px` | `500` | `Theme` / `Project` / `Task` filter chips, visibility badges, buttons |
-| `labelSmall` | `11px / 14px` | `500` | Monospace domain/interval tags (`github.com · 4m 12s`), `Drafted`/`Edited` markers |
+| `labelSmall` | `11px / 14px` | `500` | Monospace domain/interval tags (`github.com · 4m 12s`), timestamps |
 
 ---
 
@@ -141,10 +140,10 @@ Per `UEP.md` accessibility rules, **color is never the sole indicator** — ever
 
 ### 4.1 M3 Shape Scale
 
-- **Extra Small (`4px`):** Inline status tags (`Drafted`, `Admin`)
+- **Extra Small (`4px`):** Inline status tags (`Admin`)
 - **Small (`8px`):** Text inputs, dropdowns, buttons, `Task` filter chips, `User Insight` callout
 - **Medium (`12px`):** `Bookmark Tile` cards, `S1` Quick-Bookmark Popover container, `±5` expanded trail container
-- **Large (`16px`):** Dialogs (`S4` Share & Members, `S5` Export to Notion), `S3` Card Detail Side Sheet (`16px` leading corners)
+- **Large (`16px`):** Dialogs (`S4` Share & Members), `S3` Card Detail Side Sheet (`16px` leading corners)
 - **Full (`9999px`):** Status pills (`Capturing`), avatar initials, filter chips
 
 ### 4.2 M3 Elevation & Borders (White-First Notion / Google Aesthetic)
@@ -153,7 +152,7 @@ Per `UEP.md` accessibility rules, **color is never the sole indicator** — ever
   - **Level 0:** Pure White Canvas (`#FFFFFF`), Left Rail (`#F8F9FA`)
   - **Level 1:** Resting `Bookmark Tile` (`#FFFFFF` + `1px #E6E8EE`, hover `0 2px 8px rgba(23,25,30,0.05)`)
   - **Level 2:** `S1` Popover (`#FFFFFF` + `1px #E6E8EE`, `0 6px 18px rgba(23,25,30,0.08)`)
-  - **Level 3:** `S3` Detail Side Sheet, `S4`/`S5` Modals, Undo Snackbar (`0 12px 32px rgba(23,25,30,0.12)`)
+  - **Level 3:** `S3` Detail Side Sheet, `S4` Share Modal, Undo Snackbar (`0 12px 32px rgba(23,25,30,0.12)`)
 
 ### 4.3 Spacing & Surface Sizing
 
@@ -167,14 +166,14 @@ Per `UEP.md` accessibility rules, **color is never the sole indicator** — ever
 
 | Queinb UI Element | M3 Component Pattern | Behavior / Rules |
 | --- | --- | --- |
-| **Save Bookmark / Export Cards** | **Filled Button** (`primary`) | High-emphasis primary action (`#1B6EF3`); shows inline progress indicator without blocking navigation |
-| **Open Dashboard / Re-draft Summary** | **Filled Tonal Button** (`primaryContainer` / `secondaryContainer`) | Medium-emphasis secondary navigation or AI action |
+| **Save Bookmark / Save Changes** | **Filled Button** (`primary`) | High-emphasis primary action (`#1B6EF3`); shows inline progress indicator without blocking navigation |
+| **Open Dashboard / Add Insight** | **Filled Tonal Button** (`primaryContainer` / `secondaryContainer`) | Medium-emphasis secondary navigation or card action |
 | **Exclude Domain / Cancel / Browse More** | **Outlined Button** (`outline`) | Low-emphasis utility action |
 | **Edit / Expand Trail / Undo** | **Text Button** | Inline card/toast action with `>= 36px` click target |
 | **Theme / Project / Task Tags & Filters** | **Filter Chips & Input Chips** | `32px` height, `8px` radius, clear `x` remove or checkmark selected state |
 | **S2 Sidebar** | **M3 Navigation Drawer / Rail** | `#F8F9FA` background; active Project highlighted with `primaryContainer` (`#EDF4FF`) pill |
 | **S3 Card Detail & `±5` Context** | **M3 Modal/Docked Side Sheet** | `480px–560px` right drawer (`#FFFFFF`); `Esc` closes; keeps `S2` scroll position |
-| **S4 Share & S5 Notion Export** | **M3 Basic Dialog** | `520px` max width (`#FFFFFF`), explicit close/cancel, scrim `rgba(23,25,30,0.36)` |
+| **S4 Share & Members** | **M3 Basic Dialog** | `520px` max width (`#FFFFFF`), explicit close/cancel, scrim `rgba(23,25,30,0.36)` |
 | **Delete Card Undo / Save Toast** | **M3 Snackbar** | Bottom-left/center, `#17191E` inverse surface (`#F1F3F7` in dark mode), `8s` timeout for Delete Undo |
 
 ---
