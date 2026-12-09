@@ -162,7 +162,7 @@
 
 1. **Default Visibility on Shared Projects (`S1`):** When saving a new bookmark into an already-shared Project (`Private [Email Groups]` or `Public`), default to **`Project-level`** (while `Personal` Projects default to `Private`; both remain toggleable per entry).
 2. **`Public` Project Visitor Access (`S2`):** Viewers opening a `Public` Project link **must sign in** and are **prompted to install the Chrome extension every time they sign in** (dismissible so they can still read `Project-level` cards in the dashboard).
-3. **V2 Deferrals:** AI-drafted 3–5 line summary generation and Notion Export (`S5` in V2) are postponed to V2+; V1 cards display the creator's `User Insight` directly alongside the link, tags, and expandable `±5` trail.
+3. **V2 Deferrals:** AI-drafted 3–5 line summary generation and Notion Export are postponed to V2+; V1 cards display the creator's `User Insight` directly alongside the link, tags, and expandable `±5` trail.
 
 ---
 

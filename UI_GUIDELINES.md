@@ -22,7 +22,7 @@ A logo mark relies on high-saturation primaries to stand out at small sizes, whe
 | **Blue Petal** | **Editorial Cobalt-Azure** (`#1B6EF3`) | Deeper, more authoritative than cyan-sky; pairs cleanly with `#FFFFFF` like modern Google Workspace | `primary` (Primary CTAs, active nav, `Project-level` badges) |
 | **Green Petal** | **Botanical Sage-Emerald** (`#10855B`) | Tempered from neon green into a calm teal-emerald; communicates "actively capturing" without visual noise | `secondary` (Active capture, `Email Group` sharing) |
 | **Gold Petal** | **Warm Saffron-Amber** (`#A66008` / `#E8A817`) | Softened into warm editorial highlighter ink; makes `User Insight` callouts feel natural on white paper | `tertiary` (`User Insight` accent, highlights, `Public` badge) |
-| **Crimson Petal** | **Velvet Rose-Crimson** (`#C92A4A`) | Refined from stark scarlet into a composed rose-crimson for clear, non-jarring validation and destructive states | `error` (Validation, failed sync/export, delete actions) |
+| **Crimson Petal** | **Velvet Rose-Crimson** (`#C92A4A`) | Refined from stark scarlet into a composed rose-crimson for clear, non-jarring validation and destructive states | `error` (Validation, failed sync/load, delete actions) |
 | **Charcoal & White** | **Soft Carbon (`#17191E`) on Pure White (`#FFFFFF`)** | Softened slightly from pure black to reduce halation while keeping crisp contrast on `#FFFFFF` | `onSurface` & `surface` |
 
 ### 1.2 Light Mode Tokens (Default — Pure White Canvas)
@@ -79,7 +79,7 @@ A logo mark relies on high-saturation primaries to stand out at small sizes, whe
 | `surfaceContainerLowest` | `#0F1013` | Recessed input fields |
 | `surfaceContainerLow` | `#1B1D22` | Left navigation rail, `S3` context panel |
 | `surfaceContainer` | `#22252C` | Airtable-style `Bookmark Tile` cards, `S1` popover |
-| `surfaceContainerHigh` | `#2A2E37` | Modals (`S4`, `S5`), drawers (`S3`), hover containers |
+| `surfaceContainerHigh` | `#2A2E37` | Modals (`S4`), drawers (`S3`), hover containers |
 | `onSurface` | `#F1F3F7` | Primary titles and `User Insight` copy |
 | `onSurfaceVariant` | `#A9B0BE` | URLs, timestamps, metadata |
 | `outline` | `#757C8C` | Input borders |
