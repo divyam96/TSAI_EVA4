@@ -1,0 +1,24 @@
+{
+  "name": "queinb",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:web": "npm --workspace @queinb/web run dev",
+    "dev:ext": "npm --workspace @queinb/extension run dev",
+    "build": "npm --workspace @queinb/contracts run build && npm --workspace @queinb/web run build && npm --workspace @queinb/extension run build",
+    "build:web": "npm --workspace @queinb/web run build",
+    "build:ext": "npm --workspace @queinb/extension run build",
+    "typecheck": "npm --workspace @queinb/contracts run typecheck && npm --workspace @queinb/web run typecheck && npm --workspace @queinb/extension run typecheck",
+    "test": "npm --workspace @queinb/contracts run test && npm --workspace @queinb/web run test && npm --workspace @queinb/extension run test",
+    "test:e2e": "node tests/e2e/v1-journeys.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.0",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  }
+}

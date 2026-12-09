@@ -3,23 +3,23 @@
 > **Purpose:** Lock technology/framework choices, define inter-module specifications (contracts), and organize Queinb into modular components that parallel coding agents can build and integrate cleanly.
 
 - **Upstream Sources:** `PDP.md` (`APPROVED`) + `UEP.md` (`APPROVED`) + `UI_GUIDELINES.md` (Material Design 3 · Laotech-inspired palette on `#FFFFFF`)
-- **Status:** `DRAFT` *(Pending Phase A framework confirmation and Launch Gate approval)*
+- **Status:** `APPROVED` *(Frameworks confirmed and Launch Gate signed off; executing Wave 0 → Wave 3)*
 
 ---
 
-## 1. Confirmed Tech Stack & Frameworks (Phase A — Proposed)
+## 1. Confirmed Tech Stack & Frameworks (Phase A — Confirmed)
 
-*Please confirm or override any layer below before we lock contracts or begin Wave 0.*
+*Frameworks confirmed for V1 execution.*
 
 | Layer | Choice | Rationale / Fit for PDP & UEP | Status |
 | --- | --- | --- | --- |
-| **Language / Runtime** | TypeScript 5.x (Node 22 LTS + Browser/MV3) | Single type-safe contract layer (`C1`/`C2`) shared across Chrome extension, web dashboard, and backend API | `PROPOSED` |
-| **Monorepo / Tooling** | `pnpm` workspaces | Lightweight multi-package workspace (`apps/extension`, `apps/web`, `packages/contracts`) with minimal config | `PROPOSED` |
-| **Chrome Extension (`S1`, Capture)** | Vite + `@crxjs/vite-plugin` + React 19 + Tailwind CSS (Manifest V3) | Fast HMR for `S1` popover UI and clean MV3 service worker + content script bundling for partitioned `Browsing Event` capture | `PROPOSED` |
-| **Web Dashboard (`S2`–`S5`)** | Next.js 15 (App Router) + React 19 + Tailwind CSS | Full-tab Airtable-Card grid (`S2`), shareable `Private (Email Groups)` & `Public` URLs, SSR auth gates, and API Route Handlers in one deployable app | `PROPOSED` |
-| **Backend / API** | Next.js Route Handlers + Zod validation | Zero extra service hop for `S2`–`S5` and clean REST endpoints (`C2`) for the Chrome extension (`M2`) | `PROPOSED` |
-| **Database & Auth** | Supabase (PostgreSQL + Row-Level Security + Supabase Auth) | Free tier, relational schema for `Theme → Project → Task → Bookmark → BrowsingEvent`, email-group/Admin/Public access rules, and unified Auth across Web & Extension | `PROPOSED` |
-| **Testing & QA** | Vitest + Playwright | Vitest for unit/contract conformance and mock-adapter UI tests; Playwright for E2E web journeys and extension smoke checks | `PROPOSED` |
+| **Language / Runtime** | TypeScript 5.x (Node 22 LTS + Browser/MV3) | Single type-safe contract layer (`C1`/`C2`) shared across Chrome extension, web dashboard, and backend API | `CONFIRMED` |
+| **Monorepo / Tooling** | `pnpm` workspaces | Lightweight multi-package workspace (`apps/extension`, `apps/web`, `packages/contracts`) with minimal config | `CONFIRMED` |
+| **Chrome Extension (`S1`, Capture)** | Vite + `@crxjs/vite-plugin` + React 19 + Tailwind CSS (Manifest V3) | Fast HMR for `S1` popover UI and clean MV3 service worker + content script bundling for partitioned `Browsing Event` capture | `CONFIRMED` |
+| **Web Dashboard (`S2`–`S5`)** | Next.js 15 (App Router) + React 19 + Tailwind CSS | Full-tab Airtable-Card grid (`S2`), shareable `Private (Email Groups)` & `Public` URLs, SSR auth gates, and API Route Handlers in one deployable app | `CONFIRMED` |
+| **Backend / API** | Next.js Route Handlers + Zod validation | Zero extra service hop for `S2`–`S5` and clean REST endpoints (`C2`) for the Chrome extension (`M2`) | `CONFIRMED` |
+| **Database & Auth** | Supabase (PostgreSQL + Row-Level Security + Supabase Auth) | Free tier, relational schema for `Theme → Project → Task → Bookmark → BrowsingEvent`, email-group/Admin/Public access rules, and unified Auth across Web & Extension | `CONFIRMED` |
+| **Testing & QA** | Vitest + Playwright | Vitest for unit/contract conformance and mock-adapter UI tests; Playwright for E2E web journeys and extension smoke checks | `CONFIRMED` |
 
 ---
 
@@ -231,7 +231,7 @@ Wave 3 (UEP Polish & Release Gate)
 
 ## Launch Gate
 
-- [ ] Frameworks in Section 1 confirmed?
-- [ ] Module boundaries & file ownership non-overlapping?
-- [ ] Contracts in Section 3 concrete enough for independent builds?
-- [ ] Execution sequence in Section 5 ordered the way I want?
+- [x] Frameworks in Section 1 confirmed?
+- [x] Module boundaries & file ownership non-overlapping?
+- [x] Contracts in Section 3 concrete enough for independent builds?
+- [x] Execution sequence in Section 5 ordered the way I want?
