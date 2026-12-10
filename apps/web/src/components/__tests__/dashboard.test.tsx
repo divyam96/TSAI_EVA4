@@ -499,4 +499,35 @@ describe('Queinb Dashboard & Surfaces (M3)', () => {
       expect(listText).toContain('intranet.company.com');
     });
   });
+
+  it('browses uncontributed Public projects in Explore Public and adds/removes from workspace', async () => {
+    const client = new MockQueinbApiClient();
+    const container = renderUI(
+      <DashboardWorkspace
+        initialMode="explore"
+        client={client}
+        detectExtension={mockNotInstalled}
+      />
+    );
+
+    await waitForCondition(() => {
+      expect(container.textContent).toContain('Design Systems & Card Grids');
+      expect(container.textContent).toContain('UX Patterns');
+    });
+
+    // Add to Workspace
+    clickEl(findButton(container, /Add to Workspace/i));
+    await waitForCondition(() => {
+      expect(container.textContent).toContain('Followed Public');
+      expect(container.textContent).toContain('In Workspace');
+    });
+
+    // Preview Cards opens read-only project view
+    clickEl(findButton(container, /Preview Cards/i));
+    await waitForCondition(() => {
+      expect(container.textContent).toContain(
+        'Material Design 3 — Tonal Color System'
+      );
+    });
+  });
 });

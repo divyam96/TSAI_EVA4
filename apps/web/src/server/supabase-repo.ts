@@ -12,6 +12,7 @@ import {
   type CreateBookmarkRequest,
   type CreateBookmarkResponse,
   type ExclusionSettings,
+  type ExplorePublicResponse,
   type Project,
   type ProjectCardsResponse,
   type ProjectMember,
@@ -346,10 +347,35 @@ export class SupabaseQueinbRepository implements QueinbApiClient {
       tasks = (taskRows ?? []).map(mapTaskRow);
     }
 
+    let followedProjects: Project[] = [];
+    const { data: followedRows, error: followErr } = await this.db
+      .from('workspace_followed_projects')
+      .select('project_id')
+      .eq('user_id', this.user.id);
+
+    if (!followErr && followedRows && followedRows.length > 0) {
+      const followedIds = followedRows
+        .map((r) => String(r.project_id))
+        .filter((id) => !allProjectMap.has(id));
+      if (followedIds.length > 0) {
+        const { data: pubProjRows } = await this.db
+          .from('projects')
+          .select('*')
+          .in('id', followedIds)
+          .eq('visibility', 'public');
+        for (const row of pubProjRows ?? []) {
+          const p = mapProjectRow(row);
+          const members = await this.getProjectMembers(p.id);
+          followedProjects.push(this.enrichProject(p, members));
+        }
+      }
+    }
+
     return {
       user: { ...this.user },
       themes: Array.from(themeMap.values()),
       projects,
+      followedProjects,
       tasks,
     };
   }
@@ -897,6 +923,110 @@ export class SupabaseQueinbRepository implements QueinbApiClient {
       throw new QueinbApiError({ code: 'DB_ERROR', message: error.message, retryable: true }, 500);
     }
     return { removedId: memberId };
+  }
+
+  async getPublicProjects(): Promise<ExplorePublicResponse> {
+    const { data: publicRows, error: pubErr } = await this.db
+      .from('projects')
+      .select('*')
+      .eq('visibility', 'public')
+      .neq('created_by', this.user.id)
+      .order('created_at', { ascending: false });
+
+    if (pubErr) {
+      throw new QueinbApiError({ code: 'DB_ERROR', message: pubErr.message, retryable: true }, 500);
+    }
+
+    const { data: myBookmarks } = await this.db
+      .from('bookmarks')
+      .select('project_id')
+      .eq('creator_id', this.user.id);
+    const contributedIds = new Set((myBookmarks ?? []).map((b) => String(b.project_id)));
+
+    const { data: followedRows } = await this.db
+      .from('workspace_followed_projects')
+      .select('project_id')
+      .eq('user_id', this.user.id);
+    const followedSet = new Set((followedRows ?? []).map((r) => String(r.project_id)));
+
+    const candidateProjects = (publicRows ?? [])
+      .map(mapProjectRow)
+      .filter((p) => !contributedIds.has(p.id));
+
+    const themeIds = Array.from(new Set(candidateProjects.map((p) => p.themeId)));
+    const themeNameMap = new Map<string, string>();
+    if (themeIds.length > 0) {
+      const { data: themeRows } = await this.db
+        .from('themes')
+        .select('id, name')
+        .in('id', themeIds);
+      for (const row of themeRows ?? []) {
+        themeNameMap.set(String(row.id), String(row.name));
+      }
+    }
+
+    const summaries = [];
+    for (const p of candidateProjects) {
+      const members = await this.getProjectMembers(p.id);
+      const { count } = await this.db
+        .from('bookmarks')
+        .select('id', { count: 'exact', head: true })
+        .eq('project_id', p.id)
+        .eq('visibility', 'project_level');
+      summaries.push({
+        project: this.enrichProject(p, members),
+        themeName: themeNameMap.get(p.themeId) ?? 'General',
+        cardCount: count ?? 0,
+        inWorkspace: followedSet.has(p.id),
+      });
+    }
+
+    return { projects: summaries };
+  }
+
+  async followPublicProject(
+    projectId: string
+  ): Promise<{ projectId: string; inWorkspace: boolean }> {
+    const { data: project, error: projErr } = await this.db
+      .from('projects')
+      .select('id, visibility')
+      .eq('id', projectId)
+      .maybeSingle();
+
+    if (projErr) {
+      throw new QueinbApiError({ code: 'DB_ERROR', message: projErr.message, retryable: true }, 500);
+    }
+    if (!project || project.visibility !== 'public') {
+      throw new QueinbApiError(
+        { code: 'NOT_FOUND', message: 'Public project not found', retryable: false },
+        404
+      );
+    }
+
+    const { error } = await this.db
+      .from('workspace_followed_projects')
+      .upsert(
+        { user_id: this.user.id, project_id: projectId },
+        { onConflict: 'user_id,project_id' }
+      );
+    if (error) {
+      throw new QueinbApiError({ code: 'DB_ERROR', message: error.message, retryable: true }, 500);
+    }
+    return { projectId, inWorkspace: true };
+  }
+
+  async unfollowPublicProject(
+    projectId: string
+  ): Promise<{ projectId: string; inWorkspace: boolean }> {
+    const { error } = await this.db
+      .from('workspace_followed_projects')
+      .delete()
+      .eq('user_id', this.user.id)
+      .eq('project_id', projectId);
+    if (error) {
+      throw new QueinbApiError({ code: 'DB_ERROR', message: error.message, retryable: true }, 500);
+    }
+    return { projectId, inWorkspace: false };
   }
 
   async getExclusionSettings(): Promise<ExclusionSettings> {

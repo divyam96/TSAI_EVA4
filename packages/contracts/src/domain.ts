@@ -40,8 +40,8 @@ export const BrowsingEventSchema = z.object({
   domain: z.string().min(1),
   url: z.string().url(),
   title: z.string(),
-  startedAt: z.string().datetime(),
-  endedAt: z.string().datetime(),
+  startedAt: z.string().datetime({ offset: true }),
+  endedAt: z.string().datetime({ offset: true }),
   dwellMs: z.number().int().nonnegative(),
   highlights: z.array(z.string()).default([]),
   pageExcerpt: z.string().max(4000).optional(),
@@ -61,8 +61,8 @@ export const BookmarkEntrySchema = z.object({
   projectId: z.string().min(1),
   taskId: z.string().min(1).nullable().optional(),
   anchorEventId: z.string().min(1).nullable().optional(),
-  createdAt: z.string().datetime(),
-  updatedAt: z.string().datetime(),
+  createdAt: z.string().datetime({ offset: true }),
+  updatedAt: z.string().datetime({ offset: true }),
 });
 export type BookmarkEntry = z.infer<typeof BookmarkEntrySchema>;
 
@@ -90,7 +90,7 @@ export const ThemeSchema = z.object({
   id: z.string().min(1),
   ownerId: z.string().min(1),
   name: z.string().min(1).max(80),
-  createdAt: z.string().datetime().optional(),
+  createdAt: z.string().datetime({ offset: true }).optional(),
 });
 export type Theme = z.infer<typeof ThemeSchema>;
 
@@ -101,7 +101,7 @@ export const ProjectMemberSchema = z.object({
   email: z.string().email(),
   displayName: z.string().optional(),
   role: ProjectRoleSchema,
-  invitedAt: z.string().datetime().optional(),
+  invitedAt: z.string().datetime({ offset: true }).optional(),
 });
 export type ProjectMember = z.infer<typeof ProjectMemberSchema>;
 
@@ -114,7 +114,7 @@ export const ProjectSchema = z.object({
   createdBy: z.string().min(1),
   myRole: ProjectRoleSchema.nullable().optional(),
   memberCount: z.number().int().nonnegative().optional(),
-  createdAt: z.string().datetime().optional(),
+  createdAt: z.string().datetime({ offset: true }).optional(),
 });
 export type Project = z.infer<typeof ProjectSchema>;
 
@@ -122,7 +122,7 @@ export const TaskSchema = z.object({
   id: z.string().min(1),
   projectId: z.string().min(1),
   name: z.string().min(1).max(100),
-  createdAt: z.string().datetime().optional(),
+  createdAt: z.string().datetime({ offset: true }).optional(),
 });
 export type Task = z.infer<typeof TaskSchema>;
 

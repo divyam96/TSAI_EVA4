@@ -1,11 +1,9 @@
 import { z } from 'zod';
-import type { UserProfile } from '@queinb/contracts';
 import {
   authenticateRequest,
   clearSessionCookieHeader,
   createSessionCookieHeader,
-  deriveDisplayNameFromEmail,
-  deriveUserIdFromEmail,
+  resolveUserForSignIn,
 } from '@/server/auth';
 import { jsonOk, parseJsonBody, withApiHandler } from '@/server/http';
 
@@ -25,13 +23,8 @@ export async function POST(req: Request): Promise<Response> {
   return withApiHandler(async () => {
     const body = await parseJsonBody(req, SignInSchema);
     const email = body.email.toLowerCase();
-    const displayName = body.displayName || deriveDisplayNameFromEmail(email);
-    const user: UserProfile = {
-      id: deriveUserIdFromEmail(email),
-      email,
-      displayName,
-    };
-    const token = `dev:${email}:${encodeURIComponent(displayName)}`;
+    const user = await resolveUserForSignIn(email, body.displayName);
+    const token = `dev:${email}:${encodeURIComponent(user.displayName)}`;
     return jsonOk(
       { user, token },
       200,

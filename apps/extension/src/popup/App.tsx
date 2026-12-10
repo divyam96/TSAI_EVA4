@@ -6,6 +6,7 @@ import {
   ExternalLink,
   Layers,
   Lock,
+  LogIn,
   Pause,
   Plus,
   Settings,
@@ -15,6 +16,7 @@ import {
 } from 'lucide-react';
 import {
   HttpQueinbApiClient,
+  QueinbApiError,
   type BookmarkVisibility,
   type CreateBookmarkRequest,
   type CreateBookmarkResponse,
@@ -136,6 +138,10 @@ export function App({
   const [tasks, setTasks] = useState<Task[]>([]);
   const [loadingWorkspace, setLoadingWorkspace] = useState<boolean>(true);
   const [workspaceError, setWorkspaceError] = useState<string | null>(null);
+  const [authStatus, setAuthStatus] = useState<
+    'checking' | 'authenticated' | 'unauthenticated'
+  >('checking');
+  const [authReloadKey, setAuthReloadKey] = useState(0);
 
   // Bookmark form state
   const [title, setTitle] = useState<string>(initialState?.activeTab.title ?? '');
@@ -218,6 +224,7 @@ export function App({
       .getWorkspaces()
       .then((ws) => {
         if (!active) return;
+        setAuthStatus('authenticated');
         setThemes(ws.themes);
         setProjects(ws.projects);
         setTasks(ws.tasks);
@@ -241,6 +248,15 @@ export function App({
       })
       .catch((err) => {
         if (!active) return;
+        if (
+          (err instanceof QueinbApiError && err.status === 401) ||
+          (err instanceof Error && /sign in required|unauthorized/i.test(err.message))
+        ) {
+          setAuthStatus('unauthenticated');
+          setLoadingWorkspace(false);
+          return;
+        }
+        setAuthStatus('authenticated');
         setWorkspaceError(
           err instanceof Error ? err.message : 'Unable to load workspaces'
         );
@@ -251,7 +267,7 @@ export function App({
       active = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [apiClient]);
+  }, [apiClient, authReloadKey]);
 
   const filteredProjects = useMemo(
     () => projects.filter((p) => p.themeId === selectedThemeId),
@@ -484,6 +500,72 @@ export function App({
     : activeTab.excluded
       ? 'excluded'
       : 'capturing';
+
+  const loginUrl = `${settings.apiBaseUrl.replace(/\/$/, '')}/login`;
+
+  if (authStatus === 'checking') {
+    return (
+      <div className="w-[400px] bg-[var(--md-sys-color-surface)] text-[var(--md-sys-color-on-surface)] p-6 flex items-center justify-center">
+        <p className="text-[13px] text-[var(--md-sys-color-on-surface-variant)]">
+          Checking session…
+        </p>
+      </div>
+    );
+  }
+
+  if (authStatus === 'unauthenticated') {
+    return (
+      <div className="w-[400px] bg-[var(--md-sys-color-surface)] text-[var(--md-sys-color-on-surface)] p-5 flex flex-col gap-3">
+        <div className="flex items-center gap-2">
+          <div
+            className="w-7 h-7 rounded-lg bg-[var(--md-sys-color-primary-container)] text-[var(--md-sys-color-primary)] flex items-center justify-center shrink-0"
+            aria-hidden="true"
+          >
+            <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none">
+              <circle cx="12" cy="3.6" r="1.8" fill="var(--queinb-accent-saffron)" />
+              <path
+                d="M12 6.8L18.5 10.5V17.9L12 21.6L5.5 17.9V10.5L12 6.8Z"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinejoin="round"
+              />
+              <circle cx="12" cy="14.2" r="2.1" fill="currentColor" />
+            </svg>
+          </div>
+          <span className="text-[16px] font-semibold tracking-tight">Queinb</span>
+        </div>
+
+        <div className="rounded-xl border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-container-low)] p-4 flex flex-col gap-2.5">
+          <h1 className="text-[15px] font-semibold text-[var(--md-sys-color-on-surface)]">
+            Sign in required
+          </h1>
+          <p className="text-[12px] leading-[18px] text-[var(--md-sys-color-on-surface-variant)]">
+            Sign in to your Queinb account in the dashboard to view and save bookmarks.
+          </p>
+          <div className="flex items-center gap-2 pt-1">
+            <button
+              type="button"
+              onClick={() => openExternalUrl(loginUrl, onOpenUrl)}
+              className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-[13px] font-medium bg-[var(--md-sys-color-primary)] text-[var(--md-sys-color-on-primary)] hover:opacity-95 transition-opacity"
+            >
+              <LogIn className="w-4 h-4" aria-hidden="true" />
+              <span>Sign in</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setAuthStatus('checking');
+                setAuthReloadKey((k) => k + 1);
+              }}
+              className="rounded-lg border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-container-lowest)] px-3 py-2 text-[12px] font-medium text-[var(--md-sys-color-on-surface)] hover:bg-[var(--md-sys-color-surface-container)]"
+            >
+              Retry
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="w-[400px] bg-[var(--md-sys-color-surface)] text-[var(--md-sys-color-on-surface)] p-4 flex flex-col gap-3">

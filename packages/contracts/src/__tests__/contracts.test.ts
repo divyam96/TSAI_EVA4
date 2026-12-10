@@ -131,4 +131,33 @@ describe('@queinb/contracts — MockQueinbApiClient RBAC & ±5 Context Window', 
       client.updateProjectSharing('proj_shared', 'public')
     ).rejects.toBeInstanceOf(QueinbApiError);
   });
+
+  it('discovers uncontributed Public projects and pins/unpins them in workspace', async () => {
+    const client = new MockQueinbApiClient();
+
+    // Divyam sees Alice's public project (and not his own proj_public)
+    const explore = await client.getPublicProjects();
+    const alicePub = explore.projects.find(
+      (p) => p.project.id === 'proj_public_alice'
+    );
+    expect(alicePub).toBeDefined();
+    expect(alicePub?.inWorkspace).toBe(false);
+    expect(
+      explore.projects.find((p) => p.project.id === 'proj_public')
+    ).toBeUndefined();
+
+    // Follow -> appears in getWorkspaces().followedProjects
+    await client.followPublicProject('proj_public_alice');
+    const ws = await client.getWorkspaces();
+    expect(
+      ws.followedProjects?.some((p) => p.id === 'proj_public_alice')
+    ).toBe(true);
+
+    // Unfollow -> removed from followedProjects
+    await client.unfollowPublicProject('proj_public_alice');
+    const wsAfter = await client.getWorkspaces();
+    expect(
+      wsAfter.followedProjects?.some((p) => p.id === 'proj_public_alice')
+    ).toBe(false);
+  });
 });

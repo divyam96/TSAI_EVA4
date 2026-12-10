@@ -44,10 +44,24 @@ export const BatchEventsResponseSchema = z.object({
 });
 export type BatchEventsResponse = z.infer<typeof BatchEventsResponseSchema>;
 
+export const PublicProjectSummarySchema = z.object({
+  project: ProjectSchema,
+  themeName: z.string(),
+  cardCount: z.number().int().nonnegative(),
+  inWorkspace: z.boolean(),
+});
+export type PublicProjectSummary = z.infer<typeof PublicProjectSummarySchema>;
+
+export const ExplorePublicResponseSchema = z.object({
+  projects: z.array(PublicProjectSummarySchema),
+});
+export type ExplorePublicResponse = z.infer<typeof ExplorePublicResponseSchema>;
+
 export const WorkspacesResponseSchema = z.object({
   user: UserProfileSchema,
   themes: z.array(ThemeSchema),
   projects: z.array(ProjectSchema),
+  followedProjects: z.array(ProjectSchema).optional().default([]),
   tasks: z.array(TaskSchema),
 });
 export type WorkspacesResponse = z.infer<typeof WorkspacesResponseSchema>;
@@ -195,6 +209,9 @@ export interface QueinbApiClient {
 
   getProjectCards(projectId: string): Promise<ProjectCardsResponse>;
   getProjectCardsBySlug(slug: string): Promise<ProjectCardsResponse>;
+  getPublicProjects(): Promise<ExplorePublicResponse>;
+  followPublicProject(projectId: string): Promise<{ projectId: string; inWorkspace: boolean }>;
+  unfollowPublicProject(projectId: string): Promise<{ projectId: string; inWorkspace: boolean }>;
   getAllMyBookmarks(filter?: { visibility?: 'private' | 'project_level' }): Promise<{
     cards: BookmarkCard[];
   }>;
@@ -379,6 +396,34 @@ export class HttpQueinbApiClient implements QueinbApiClient {
       `/api/v1/projects/by-slug/${encodeURIComponent(slug)}/cards`,
       { method: 'GET' },
       ProjectCardsResponseSchema
+    );
+  }
+
+  async getPublicProjects(): Promise<ExplorePublicResponse> {
+    return this.request(
+      '/api/v1/projects/public',
+      { method: 'GET' },
+      ExplorePublicResponseSchema
+    );
+  }
+
+  async followPublicProject(
+    projectId: string
+  ): Promise<{ projectId: string; inWorkspace: boolean }> {
+    return this.request(
+      `/api/v1/projects/${encodeURIComponent(projectId)}/workspace`,
+      { method: 'POST' },
+      z.object({ projectId: z.string(), inWorkspace: z.boolean() })
+    );
+  }
+
+  async unfollowPublicProject(
+    projectId: string
+  ): Promise<{ projectId: string; inWorkspace: boolean }> {
+    return this.request(
+      `/api/v1/projects/${encodeURIComponent(projectId)}/workspace`,
+      { method: 'DELETE' },
+      z.object({ projectId: z.string(), inWorkspace: z.boolean() })
     );
   }
 

@@ -7,7 +7,9 @@ import { DashboardWorkspace } from '@/components/DashboardWorkspace';
 function DashboardHomeInner() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const initialMode = searchParams.get('view') === 'private' ? 'private' : 'all';
+  const view = searchParams.get('view');
+  const initialMode =
+    view === 'private' ? 'private' : view === 'explore' ? 'explore' : 'all';
 
   return (
     <DashboardWorkspace

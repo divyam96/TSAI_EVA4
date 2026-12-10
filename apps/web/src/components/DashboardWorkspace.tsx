@@ -3,9 +3,12 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Bookmark,
+  Check,
   ChevronDown,
   ChevronRight,
+  Compass,
   FolderPlus,
+  Globe,
   Lock,
   LogOut,
   Menu,
@@ -31,6 +34,7 @@ import {
   type Project,
   type ProjectCardsResponse,
   type ProjectMember,
+  type PublicProjectSummary,
   type QueinbApiClient,
   type Task,
   type Theme,
@@ -51,7 +55,7 @@ import { SettingsView } from './SettingsView';
 import { AddBookmarkModal } from './AddBookmarkModal';
 import { ExtensionInstallBanner } from './ExtensionInstallBanner';
 
-export type WorkspaceViewMode = 'all' | 'private' | 'project' | 'settings';
+export type WorkspaceViewMode = 'all' | 'private' | 'explore' | 'project' | 'settings';
 
 export interface DashboardWorkspaceProps {
   initialMode?: WorkspaceViewMode;
@@ -95,7 +99,12 @@ export function DashboardWorkspace({
   const [user, setUser] = useState<UserProfile | null>(null);
   const [themes, setThemes] = useState<Theme[]>([]);
   const [projects, setProjects] = useState<Project[]>([]);
+  const [followedProjects, setFollowedProjects] = useState<Project[]>([]);
   const [allTasks, setAllTasks] = useState<Task[]>([]);
+  const [publicCatalog, setPublicCatalog] = useState<PublicProjectSummary[]>([]);
+  const [loadingPublic, setLoadingPublic] = useState(false);
+  const [publicError, setPublicError] = useState<string | null>(null);
+  const [togglingFollowId, setTogglingFollowId] = useState<string | null>(null);
   const [loadingWorkspace, setLoadingWorkspace] = useState(true);
   const [workspaceError, setWorkspaceError] = useState<string | null>(null);
 
@@ -186,6 +195,7 @@ export function DashboardWorkspace({
       setUser(ws.user);
       setThemes(ws.themes);
       setProjects(ws.projects);
+      setFollowedProjects(ws.followedProjects ?? []);
       setAllTasks(ws.tasks);
     } catch (err) {
       if (handleAuthError(err)) return;
@@ -201,6 +211,26 @@ export function DashboardWorkspace({
     if (mode === 'settings') {
       setLoadingCards(false);
       setCardsError(null);
+      return;
+    }
+
+    if (mode === 'explore') {
+      setActiveProjectDetail(null);
+      setLoadingCards(false);
+      setCardsError(null);
+      setLoadingPublic(true);
+      setPublicError(null);
+      try {
+        const res = await client.getPublicProjects();
+        setPublicCatalog(res.projects);
+      } catch (err) {
+        if (handleAuthError(err)) return;
+        setPublicError(
+          err instanceof Error ? err.message : 'Unable to load public projects'
+        );
+      } finally {
+        setLoadingPublic(false);
+      }
       return;
     }
 
@@ -257,9 +287,45 @@ export function DashboardWorkspace({
         onNavigate('/settings');
       } else if (nextMode === 'private') {
         onNavigate('/?view=private');
+      } else if (nextMode === 'explore') {
+        onNavigate('/?view=explore');
       } else {
         onNavigate('/');
       }
+    }
+  }
+
+  async function handleToggleFollowPublic(project: Project, currentlyInWorkspace: boolean) {
+    if (togglingFollowId) return;
+    setTogglingFollowId(project.id);
+    try {
+      if (currentlyInWorkspace) {
+        await client.unfollowPublicProject(project.id);
+        setFollowedProjects((prev) => prev.filter((p) => p.id !== project.id));
+        setPublicCatalog((prev) =>
+          prev.map((item) =>
+            item.project.id === project.id ? { ...item, inWorkspace: false } : item
+          )
+        );
+        showToast(`Removed "${project.name}" from workspace`);
+      } else {
+        await client.followPublicProject(project.id);
+        setFollowedProjects((prev) =>
+          prev.some((p) => p.id === project.id) ? prev : [...prev, project]
+        );
+        setPublicCatalog((prev) =>
+          prev.map((item) =>
+            item.project.id === project.id ? { ...item, inWorkspace: true } : item
+          )
+        );
+        showToast(`Added "${project.name}" to your workspace`);
+      }
+    } catch (err) {
+      showToast(
+        err instanceof Error ? err.message : 'Unable to update workspace project'
+      );
+    } finally {
+      setTogglingFollowId(null);
     }
   }
 
@@ -541,6 +607,18 @@ export function DashboardWorkspace({
           <Lock className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>Private Only</span>
         </button>
+        <button
+          type="button"
+          onClick={() => navigateTo('explore')}
+          className={`flex w-full items-center gap-2.5 rounded-[8px] px-2.5 py-2 text-[13px] font-medium transition-colors ${
+            mode === 'explore'
+              ? 'bg-md-primary-container text-md-on-primary-container'
+              : 'text-md-on-surface hover:bg-md-surface-container'
+          }`}
+        >
+          <Compass className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>Explore Public</span>
+        </button>
       </div>
 
       {/* Themes -> Projects Tree */}
@@ -717,6 +795,43 @@ export function DashboardWorkspace({
                 </div>
               );
             })}
+
+            {/* Followed Public Projects pinned to workspace */}
+            {followedProjects.length > 0 && (
+              <div className="mt-4 border-t border-md-outline-variant pt-3">
+                <div className="mb-1.5 flex items-center justify-between px-2">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-md-on-surface-variant">
+                    Followed Public
+                  </span>
+                </div>
+                <div className="space-y-0.5">
+                  {followedProjects.map((fp) => {
+                    const isSelected =
+                      mode === 'project' && selectedProjectId === fp.id;
+                    return (
+                      <button
+                        key={fp.id}
+                        type="button"
+                        onClick={() => navigateTo('project', fp.id)}
+                        className={`flex w-full items-center justify-between gap-2 rounded-[8px] px-2.5 py-1.5 text-left text-[13px] transition-colors ${
+                          isSelected
+                            ? 'bg-md-primary-container font-medium text-md-on-primary-container'
+                            : 'text-md-on-surface hover:bg-md-surface-container'
+                        }`}
+                      >
+                        <span className="flex min-w-0 items-center gap-1.5">
+                          <Globe
+                            className="h-3.5 w-3.5 shrink-0 text-md-tertiary"
+                            aria-hidden="true"
+                          />
+                          <span className="truncate">{fp.name}</span>
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
           </div>
         )}
       </div>
@@ -844,6 +959,154 @@ export function DashboardWorkspace({
               user={user}
               onSignOut={() => void handleSignOut()}
             />
+          ) : mode === 'explore' ? (
+            <section aria-label="Explore Public Projects">
+              <header className="flex flex-wrap items-start justify-between gap-4 border-b border-md-outline-variant pb-5">
+                <div>
+                  <p className="text-[12px] font-medium text-md-on-surface-variant">
+                    Workspace &rsaquo; Explore Public
+                  </p>
+                  <h1 className="mt-1 text-[24px] font-semibold leading-[32px] text-md-on-surface">
+                    Explore Public Projects
+                  </h1>
+                  <p className="mt-1 text-[13px] text-md-on-surface-variant">
+                    Discover public research boards you haven&apos;t contributed to and add them to your workspace for read-only reference.
+                  </p>
+                </div>
+                <div className="relative">
+                  <Search
+                    className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-md-on-surface-variant"
+                    aria-hidden="true"
+                  />
+                  <input
+                    type="search"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Filter public projects..."
+                    aria-label="Filter public projects"
+                    className="h-8 w-60 rounded-[8px] border border-md-outline-variant bg-md-surface-lowest pl-8 pr-3 text-[12px] text-md-on-surface placeholder:text-md-on-surface-variant focus:border-md-primary"
+                  />
+                </div>
+              </header>
+
+              {publicError && !loadingPublic && (
+                <div
+                  role="alert"
+                  className="mt-5 flex items-center justify-between gap-3 rounded-[12px] bg-md-error-container px-4 py-3 text-[13px] text-md-on-error-container"
+                >
+                  <span>{publicError}</span>
+                  <button
+                    type="button"
+                    onClick={() => void loadActiveView()}
+                    className="inline-flex items-center gap-1 rounded-[6px] bg-md-surface-lowest px-2.5 py-1 text-[12px] font-medium text-md-on-surface"
+                  >
+                    <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Retry</span>
+                  </button>
+                </div>
+              )}
+
+              {loadingPublic ? (
+                <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+                  {[1, 2, 3].map((i) => (
+                    <div
+                      key={i}
+                      className="h-44 animate-pulse rounded-[12px] border border-md-outline-variant bg-md-surface-container"
+                    />
+                  ))}
+                </div>
+              ) : (() => {
+                const q = searchQuery.trim().toLowerCase();
+                const filtered = q
+                  ? publicCatalog.filter(
+                      (item) =>
+                        item.project.name.toLowerCase().includes(q) ||
+                        item.themeName.toLowerCase().includes(q)
+                    )
+                  : publicCatalog;
+
+                if (filtered.length === 0) {
+                  return (
+                    <div className="mt-8 rounded-[12px] border border-dashed border-md-outline-variant bg-md-surface-low px-6 py-10 text-center">
+                      <Globe className="mx-auto h-7 w-7 text-md-tertiary" aria-hidden="true" />
+                      <h2 className="mt-3 text-[16px] font-semibold text-md-on-surface">
+                        {q
+                          ? 'No matching public projects'
+                          : 'No other public projects available yet'}
+                      </h2>
+                      <p className="mx-auto mt-1 max-w-md text-[13px] text-md-on-surface-variant">
+                        {q
+                          ? 'Try clearing your search filter.'
+                          : 'Public projects created by other researchers that you have not contributed to will appear here.'}
+                      </p>
+                    </div>
+                  );
+                }
+
+                return (
+                  <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+                    {filtered.map((item) => (
+                      <article
+                        key={item.project.id}
+                        className="flex flex-col justify-between rounded-[12px] border border-md-outline-variant bg-md-surface-lowest p-4 transition-all hover:border-[#E6C97A] hover:shadow-[0_2px_10px_rgba(166,105,0,0.07)]"
+                      >
+                        <div>
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="inline-flex items-center gap-1 rounded-[6px] bg-md-surface-low px-2 py-0.5 text-[11px] font-medium text-md-on-surface-variant">
+                              <Tag className="h-3 w-3" aria-hidden="true" />
+                              <span>{item.themeName}</span>
+                            </span>
+                            <ProjectVisibilityBadge visibility={item.project.visibility} />
+                          </div>
+                          <h2 className="mt-2.5 text-[16px] font-semibold leading-[24px] text-md-on-surface">
+                            {item.project.name}
+                          </h2>
+                          <p className="mt-1 text-[12px] text-md-on-surface-variant">
+                            {item.cardCount} {item.cardCount === 1 ? 'card' : 'cards'} ·{' '}
+                            {item.project.memberCount ?? 1}{' '}
+                            {(item.project.memberCount ?? 1) === 1 ? 'member' : 'members'}
+                          </p>
+                        </div>
+
+                        <div className="mt-4 flex items-center justify-between gap-2 border-t border-md-outline-variant pt-3">
+                          <button
+                            type="button"
+                            onClick={() => navigateTo('project', item.project.id)}
+                            className="inline-flex h-8 items-center rounded-[8px] border border-md-outline-variant bg-md-surface-lowest px-3 text-[12px] font-medium text-md-on-surface hover:bg-md-surface-low"
+                          >
+                            Preview Cards
+                          </button>
+                          <button
+                            type="button"
+                            disabled={togglingFollowId === item.project.id}
+                            onClick={() =>
+                              void handleToggleFollowPublic(item.project, item.inWorkspace)
+                            }
+                            className={`inline-flex h-8 items-center gap-1.5 rounded-[8px] px-3 text-[12px] font-medium transition-colors ${
+                              item.inWorkspace
+                                ? 'bg-md-secondary-container text-md-on-secondary-container hover:opacity-90'
+                                : 'bg-md-primary text-md-on-primary hover:opacity-95'
+                            }`}
+                          >
+                            {item.inWorkspace ? (
+                              <>
+                                <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                                <span>In Workspace</span>
+                              </>
+                            ) : (
+                              <>
+                                <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                                <span>Add to Workspace</span>
+                              </>
+                            )}
+                          </button>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                );
+              })()}
+            </section>
           ) : (
             <>
               {/* Canvas Header: Breadcrumb, Title, Badges, Share & Add Actions */}
@@ -886,6 +1149,44 @@ export function DashboardWorkspace({
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
+                  {mode === 'project' &&
+                    activeProjectDetail &&
+                    activeProjectDetail.project.visibility === 'public' &&
+                    !activeProjectDetail.canContribute && (() => {
+                      const inWorkspace = followedProjects.some(
+                        (fp) => fp.id === activeProjectDetail.project.id
+                      );
+                      return (
+                        <button
+                          type="button"
+                          disabled={togglingFollowId === activeProjectDetail.project.id}
+                          onClick={() =>
+                            void handleToggleFollowPublic(
+                              activeProjectDetail.project,
+                              inWorkspace
+                            )
+                          }
+                          className={`inline-flex h-9 items-center gap-1.5 rounded-[8px] px-3.5 text-[13px] font-medium transition-colors ${
+                            inWorkspace
+                              ? 'bg-md-secondary-container text-md-on-secondary-container'
+                              : 'bg-md-primary text-md-on-primary'
+                          }`}
+                        >
+                          {inWorkspace ? (
+                            <>
+                              <Check className="h-4 w-4" aria-hidden="true" />
+                              <span>In Workspace</span>
+                            </>
+                          ) : (
+                            <>
+                              <Plus className="h-4 w-4" aria-hidden="true" />
+                              <span>Add to Workspace</span>
+                            </>
+                          )}
+                        </button>
+                      );
+                    })()}
+
                   {mode === 'project' && activeProjectDetail && (
                     <button
                       type="button"

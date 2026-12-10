@@ -5,6 +5,7 @@ import {
   type UserProfile,
 } from '@queinb/contracts';
 import { z } from 'zod';
+import { ensureSupabaseAuthUser, ensureSupabaseDemoSeeded } from './supabase-seed';
 
 export const SESSION_COOKIE_NAME = 'queinb_session';
 
@@ -60,7 +61,7 @@ export function createSessionCookieHeader(user: UserProfile): string {
     'SameSite=Lax',
     'Max-Age=2592000',
   ];
-  if (process.env.NODE_ENV === 'production') {
+  if (process.env.NEXT_PUBLIC_APP_URL?.startsWith('https://')) {
     parts.push('Secure');
   }
   return parts.join('; ');
@@ -74,7 +75,7 @@ export function clearSessionCookieHeader(): string {
     'SameSite=Lax',
     'Max-Age=0',
   ];
-  if (process.env.NODE_ENV === 'production') {
+  if (process.env.NEXT_PUBLIC_APP_URL?.startsWith('https://')) {
     parts.push('Secure');
   }
   return parts.join('; ');
@@ -162,6 +163,66 @@ async function verifySupabaseJwt(token: string): Promise<UserProfile | null> {
   }
 }
 
+const supabaseUserCache = new Map<string, UserProfile>();
+
+export async function resolveUserForSignIn(
+  rawEmail: string,
+  rawDisplayName?: string
+): Promise<UserProfile> {
+  const email = rawEmail.trim().toLowerCase();
+  const displayName = rawDisplayName?.trim() || deriveDisplayNameFromEmail(email);
+
+  if (process.env.QUEINB_DATA_MODE !== 'supabase') {
+    return {
+      id: deriveUserIdFromEmail(email),
+      email,
+      displayName,
+    };
+  }
+
+  const cached = supabaseUserCache.get(email);
+  if (cached) {
+    return { ...cached, displayName: rawDisplayName?.trim() || cached.displayName };
+  }
+
+  const supabaseUrl = process.env.SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const secretKey =
+    process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+  if (!supabaseUrl || !secretKey || secretKey === 'your-secret-key') {
+    throw new QueinbApiError(
+      {
+        code: 'CONFIG_ERROR',
+        message:
+          'SUPABASE_SECRET_KEY in apps/web/.env.local must be set to your sb_secret_... key when QUEINB_DATA_MODE=supabase',
+        retryable: false,
+      },
+      500
+    );
+  }
+
+  const adminClient = createClient(supabaseUrl, secretKey, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+
+  await ensureSupabaseDemoSeeded();
+
+  try {
+    const profile = await ensureSupabaseAuthUser(adminClient, email, displayName);
+    supabaseUserCache.set(email, profile);
+    return profile;
+  } catch (err) {
+    throw new QueinbApiError(
+      {
+        code: 'AUTH_ERROR',
+        message: err instanceof Error ? err.message : 'Unable to provision Supabase user',
+        retryable: true,
+      },
+      500
+    );
+  }
+}
+
 export async function authenticateRequest(req: Request): Promise<UserProfile | null> {
   // 1. Authorization: Bearer <token>
   const authHeader = req.headers.get('authorization');
@@ -170,7 +231,12 @@ export async function authenticateRequest(req: Request): Promise<UserProfile | n
     if (match) {
       const token = match[1].trim();
       if (token.startsWith('dev:')) {
-        return parseDevBearerToken(token);
+        const parsed = parseDevBearerToken(token);
+        if (!parsed) return null;
+        if (process.env.QUEINB_DATA_MODE === 'supabase') {
+          return resolveUserForSignIn(parsed.email, parsed.displayName);
+        }
+        return parsed;
       }
       // Try Supabase JWT verification when configured
       if (token.split('.').length === 3) {

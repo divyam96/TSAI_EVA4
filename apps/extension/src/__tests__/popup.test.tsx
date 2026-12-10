@@ -217,15 +217,15 @@ describe('S1 Quick-Bookmark Popover', () => {
       />
     );
 
+    await vi.waitFor(() => {
+      expect(container.querySelector('#queinb-theme-select')).not.toBeDisabled();
+    });
+
     // User Insight pre-populated with highlight
     const insightInput = container.querySelector(
       '#queinb-user-insight'
     ) as HTMLTextAreaElement;
     expect(insightInput.value).toBe('Service workers terminate when idle.');
-
-    await vi.waitFor(() => {
-      expect(container.querySelector('#queinb-theme-select')).not.toBeDisabled();
-    });
 
     // Inline create Theme
     const createButtons = () =>
@@ -381,5 +381,36 @@ describe('S1 Quick-Bookmark Popover', () => {
         /Bookmark saved! \(3 prior events linked\)/i
       );
     });
+  });
+
+  it('hides extension UI when unauthenticated, shows Sign in required, and opens dashboard login', async () => {
+    const { QueinbApiError } = await import('@queinb/contracts');
+    const mockClient = new MockQueinbApiClient({ seed: true });
+    vi.spyOn(mockClient, 'getWorkspaces').mockRejectedValue(
+      new QueinbApiError(
+        { code: 'UNAUTHORIZED', message: 'Sign in required', retryable: false },
+        401
+      )
+    );
+    const onOpenUrl = vi.fn();
+
+    const container = await renderApp(
+      <App
+        apiClient={mockClient}
+        initialState={createInitialState()}
+        onOpenUrl={onOpenUrl}
+      />
+    );
+
+    await vi.waitFor(() => {
+      expect(container.textContent).toContain('Sign in required');
+    });
+    expect(container.querySelector('#queinb-user-insight')).toBeNull();
+    expect(container.querySelector('[role="switch"]')).toBeNull();
+
+    await act(async () => {
+      findButtonByText(container, /Sign in/i).click();
+    });
+    expect(onOpenUrl).toHaveBeenCalledWith('http://localhost:3000/login');
   });
 });

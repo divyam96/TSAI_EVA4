@@ -78,6 +78,11 @@ function createUserScopedMemoryClient(user: UserProfile): QueinbApiClient {
       runScopedMemoryOp(user, (c) => c.getProjectCards(projectId)),
     getProjectCardsBySlug: (slug) =>
       runScopedMemoryOp(user, (c) => c.getProjectCardsBySlug(slug)),
+    getPublicProjects: () => runScopedMemoryOp(user, (c) => c.getPublicProjects()),
+    followPublicProject: (projectId) =>
+      runScopedMemoryOp(user, (c) => c.followPublicProject(projectId)),
+    unfollowPublicProject: (projectId) =>
+      runScopedMemoryOp(user, (c) => c.unfollowPublicProject(projectId)),
     getAllMyBookmarks: (filter) =>
       runScopedMemoryOp(user, (c) => c.getAllMyBookmarks(filter)),
     getBookmarkContext: (bookmarkId, query) =>

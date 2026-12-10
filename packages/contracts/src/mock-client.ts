@@ -18,6 +18,7 @@ import {
   type BatchEventsResponse,
   type CreateBookmarkRequest,
   type CreateBookmarkResponse,
+  type ExplorePublicResponse,
   type ProjectCardsResponse,
   type QueinbApiClient,
   type UpdateBookmarkRequest,
@@ -49,6 +50,7 @@ export class MockQueinbApiClient implements QueinbApiClient {
   private events: BrowsingEvent[] = [];
   private bookmarks: BookmarkEntry[] = [];
   private exclusions: Map<string, ExclusionSettings> = new Map();
+  private followedProjects: Map<string, Set<string>> = new Map();
   private seq = 100;
 
   constructor(options: { seed?: boolean; currentUser?: UserProfile } = {}) {
@@ -96,6 +98,7 @@ export class MockQueinbApiClient implements QueinbApiClient {
     this.themes = [
       { id: 'theme_1', ownerId: this.currentUser.id, name: 'Product Research', createdAt: iso(-500) },
       { id: 'theme_2', ownerId: this.currentUser.id, name: 'Engineering Systems', createdAt: iso(-400) },
+      { id: 'theme_3', ownerId: alice.id, name: 'UX Patterns', createdAt: iso(-350) },
     ];
 
     this.projects = [
@@ -125,6 +128,15 @@ export class MockQueinbApiClient implements QueinbApiClient {
         visibility: 'public',
         createdBy: this.currentUser.id,
         createdAt: iso(-200),
+      },
+      {
+        id: 'proj_public_alice',
+        themeId: 'theme_3',
+        name: 'Design Systems & Card Grids',
+        slug: 'design-systems-card-grids',
+        visibility: 'public',
+        createdBy: alice.id,
+        createdAt: iso(-180),
       },
     ];
 
@@ -164,6 +176,15 @@ export class MockQueinbApiClient implements QueinbApiClient {
         displayName: this.currentUser.displayName,
         role: 'admin',
         invitedAt: iso(-200),
+      },
+      {
+        id: 'mem_5',
+        projectId: 'proj_public_alice',
+        userId: alice.id,
+        email: alice.email,
+        displayName: alice.displayName,
+        role: 'admin',
+        invitedAt: iso(-180),
       },
     ];
 
@@ -272,6 +293,23 @@ export class MockQueinbApiClient implements QueinbApiClient {
         anchorEventId: 'evt_9',
         createdAt: iso(-50),
         updatedAt: iso(-50),
+      },
+      {
+        id: 'bm_5',
+        creatorId: alice.id,
+        creatorEmail: alice.email,
+        creatorName: alice.displayName,
+        url: 'https://m3.material.io/styles/color/overview',
+        title: 'Material Design 3 — Tonal Color System',
+        userInsight:
+          'Using 90% pure white surfaces with 2% warm accents keeps dense knowledge cards calm and scannable.',
+        visibility: 'project_level',
+        themeId: 'theme_3',
+        projectId: 'proj_public_alice',
+        taskId: null,
+        anchorEventId: null,
+        createdAt: iso(-40),
+        updatedAt: iso(-40),
       },
     ];
 
@@ -401,11 +439,21 @@ export class MockQueinbApiClient implements QueinbApiClient {
     );
     const projectIds = new Set(visibleProjects.map((p) => p.id));
     const visibleTasks = this.tasks.filter((t) => projectIds.has(t.projectId));
+    const followedSet = this.followedProjects.get(this.currentUser.id) ?? new Set<string>();
+    const followedProjects = this.projects
+      .filter(
+        (p) =>
+          p.visibility === 'public' &&
+          followedSet.has(p.id) &&
+          !projectIds.has(p.id)
+      )
+      .map((p) => this.enrichProject(p));
 
     return {
       user: { ...this.currentUser },
       themes: visibleThemes,
       projects: visibleProjects,
+      followedProjects,
       tasks: visibleTasks,
     };
   }
@@ -656,6 +704,61 @@ export class MockQueinbApiClient implements QueinbApiClient {
       );
     }
     return this.buildProjectCardsResponse(project);
+  }
+
+  async getPublicProjects(): Promise<ExplorePublicResponse> {
+    const followedSet = this.followedProjects.get(this.currentUser.id) ?? new Set<string>();
+    const contributedProjectIds = new Set(
+      this.bookmarks
+        .filter((b) => b.creatorId === this.currentUser.id)
+        .map((b) => b.projectId)
+    );
+
+    const summaries = this.projects
+      .filter(
+        (p) =>
+          p.visibility === 'public' &&
+          p.createdBy !== this.currentUser.id &&
+          !contributedProjectIds.has(p.id)
+      )
+      .map((p) => {
+        const theme = this.themes.find((t) => t.id === p.themeId);
+        const cardCount = this.bookmarks.filter(
+          (b) => b.projectId === p.id && b.visibility === 'project_level'
+        ).length;
+        return {
+          project: this.enrichProject(p),
+          themeName: theme?.name ?? 'General',
+          cardCount,
+          inWorkspace: followedSet.has(p.id),
+        };
+      });
+
+    return { projects: summaries };
+  }
+
+  async followPublicProject(
+    projectId: string
+  ): Promise<{ projectId: string; inWorkspace: boolean }> {
+    const project = this.projects.find((p) => p.id === projectId);
+    if (!project || project.visibility !== 'public') {
+      throw new QueinbApiError(
+        { code: 'NOT_FOUND', message: 'Public project not found', retryable: false },
+        404
+      );
+    }
+    const set = this.followedProjects.get(this.currentUser.id) ?? new Set<string>();
+    set.add(projectId);
+    this.followedProjects.set(this.currentUser.id, set);
+    return { projectId, inWorkspace: true };
+  }
+
+  async unfollowPublicProject(
+    projectId: string
+  ): Promise<{ projectId: string; inWorkspace: boolean }> {
+    const set = this.followedProjects.get(this.currentUser.id);
+    set?.delete(projectId);
+    return { projectId, inWorkspace: false };
   }
 
   async getAllMyBookmarks(filter?: {
