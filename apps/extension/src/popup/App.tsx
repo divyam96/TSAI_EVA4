@@ -490,8 +490,20 @@ export function App({
       {/* Header: Brand + Live Status Pill + Capture Switch + Settings/Dashboard */}
       <header className="flex items-center justify-between gap-2 pb-2 border-b border-[var(--md-sys-color-outline-variant)]">
         <div className="flex items-center gap-2 min-w-0">
-          <div className="w-6 h-6 rounded-md bg-[var(--md-sys-color-primary)] text-[var(--md-sys-color-on-primary)] flex items-center justify-center font-semibold text-xs shrink-0">
-            Q
+          <div
+            className="w-6 h-6 rounded-md bg-[var(--md-sys-color-primary-container)] text-[var(--md-sys-color-primary)] flex items-center justify-center shrink-0"
+            aria-hidden="true"
+          >
+            <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none">
+              <circle cx="12" cy="3.6" r="1.8" fill="var(--queinb-accent-saffron)" />
+              <path
+                d="M12 6.8L18.5 10.5V17.9L12 21.6L5.5 17.9V10.5L12 6.8Z"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinejoin="round"
+              />
+              <circle cx="12" cy="14.2" r="2.1" fill="currentColor" />
+            </svg>
           </div>
           <span className="text-[16px] font-semibold tracking-tight">Queinb</span>
 

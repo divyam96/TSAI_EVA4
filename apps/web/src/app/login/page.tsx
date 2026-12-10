@@ -65,8 +65,20 @@ function LoginFormInner() {
       <div className="w-full max-w-[440px]">
         {/* Brand Header */}
         <div className="mb-6 text-center">
-          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-[12px] bg-md-primary text-[18px] font-bold text-md-on-primary">
-            Q
+          <div
+            className="mx-auto flex h-12 w-12 items-center justify-center rounded-[14px] border border-md-outline-variant bg-md-primary-container text-md-primary shadow-sm"
+            aria-hidden="true"
+          >
+            <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none">
+              <circle cx="12" cy="3.6" r="1.7" fill="var(--queinb-accent-saffron)" />
+              <path
+                d="M12 6.8L18.5 10.5V17.9L12 21.6L5.5 17.9V10.5L12 6.8Z"
+                stroke="currentColor"
+                strokeWidth="1.9"
+                strokeLinejoin="round"
+              />
+              <circle cx="12" cy="14.2" r="2.2" fill="currentColor" />
+            </svg>
           </div>
           <h1 className="mt-3 text-[24px] font-semibold leading-[32px] text-md-on-surface">
             Sign in to Queinb

@@ -476,8 +476,21 @@ export function DashboardWorkspace({
           onClick={() => navigateTo('all')}
           className="flex items-center gap-2 text-left"
         >
-          <span className="flex h-7 w-7 items-center justify-center rounded-[8px] bg-md-primary text-[13px] font-bold text-md-on-primary">
-            Q
+          <span
+            className="flex h-7 w-7 items-center justify-center rounded-[8px] bg-md-primary-container text-md-primary"
+            aria-hidden="true"
+          >
+            <svg viewBox="0 0 24 24" className="h-4.5 w-4.5" fill="none">
+              <circle cx="12" cy="3.6" r="1.7" fill="var(--queinb-accent-saffron)" />
+              <path
+                d="M12 6.8L18.5 10.5V17.9L12 21.6L5.5 17.9V10.5L12 6.8Z"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinejoin="round"
+                fill="var(--md-sys-color-primary-container)"
+              />
+              <circle cx="12" cy="14.2" r="2.1" fill="currentColor" />
+            </svg>
           </span>
           <span className="text-[15px] font-semibold tracking-tight text-md-on-surface">
             Queinb

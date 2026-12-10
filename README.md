@@ -101,8 +101,8 @@ By default (`QUEINB_DATA_MODE=memory`), Queinb runs with zero external setup and
    ```env
    QUEINB_DATA_MODE=supabase
    NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
-   NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
-   SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
+   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_your-publishable-key
+   SUPABASE_SECRET_KEY=sb_secret_your-secret-key
    NEXT_PUBLIC_APP_URL=http://localhost:3000
    ```
 3. Apply the SQL schema and RLS policies in **`supabase/migrations/0001_initial_queinb_v1.sql`** via the Supabase SQL Editor or Supabase CLI (`supabase db push`).

@@ -3,27 +3,27 @@
 @tailwind utilities;
 
 :root {
-  /* Harmonized Accent Tokens (Laotech-Inspired — UI_GUIDELINES.md) */
+  /* Warm Hive Editorial — Queen Bee × Laotech Labs Harmonized Accents */
   --queinb-accent-azure: #1b6ef3;
   --queinb-accent-emerald: #16a36e;
-  --queinb-accent-saffron: #e8a817;
+  --queinb-accent-saffron: #eab308;
   --queinb-accent-crimson: #c92a4a;
 
-  /* Material Design 3 — Light Mode (Pure White Canvas) */
-  --md-sys-color-primary: #1b6ef3;
+  /* Material Design 3 — Light Mode (Pure White Canvas + Warm Hive Neutrals) */
+  --md-sys-color-primary: #a66900;
   --md-sys-color-on-primary: #ffffff;
-  --md-sys-color-primary-container: #edf4ff;
-  --md-sys-color-on-primary-container: #0b3b8c;
+  --md-sys-color-primary-container: #fff6db;
+  --md-sys-color-on-primary-container: #472b00;
 
-  --md-sys-color-secondary: #10855b;
+  --md-sys-color-secondary: #107a55;
   --md-sys-color-on-secondary: #ffffff;
-  --md-sys-color-secondary-container: #e8f7f0;
-  --md-sys-color-on-secondary-container: #0a4b33;
+  --md-sys-color-secondary-container: #e8f6f0;
+  --md-sys-color-on-secondary-container: #09442e;
 
-  --md-sys-color-tertiary: #a66008;
+  --md-sys-color-tertiary: #1b6ef3;
   --md-sys-color-on-tertiary: #ffffff;
-  --md-sys-color-tertiary-container: #fff8e6;
-  --md-sys-color-on-tertiary-container: #5c3400;
+  --md-sys-color-tertiary-container: #edf4ff;
+  --md-sys-color-on-tertiary-container: #0b3b8c;
 
   --md-sys-color-error: #c92a4a;
   --md-sys-color-on-error: #ffffff;
@@ -32,47 +32,47 @@
 
   --md-sys-color-surface: #ffffff;
   --md-sys-color-surface-container-lowest: #ffffff;
-  --md-sys-color-surface-container-low: #f8f9fa;
-  --md-sys-color-surface-container: #f2f4f7;
-  --md-sys-color-surface-container-high: #eaecef;
+  --md-sys-color-surface-container-low: #faf9f5;
+  --md-sys-color-surface-container: #f4f1e8;
+  --md-sys-color-surface-container-high: #ece8dc;
 
-  --md-sys-color-on-surface: #17191e;
-  --md-sys-color-on-surface-variant: #5b616e;
-  --md-sys-color-outline: #8e95a4;
-  --md-sys-color-outline-variant: #e6e8ee;
+  --md-sys-color-on-surface: #1c1915;
+  --md-sys-color-on-surface-variant: #5f5a50;
+  --md-sys-color-outline: #948e82;
+  --md-sys-color-outline-variant: #eae6dc;
 }
 
 .dark {
-  --md-sys-color-primary: #7ab2ff;
-  --md-sys-color-on-primary: #002d6b;
-  --md-sys-color-primary-container: #163668;
-  --md-sys-color-on-primary-container: #dceaff;
+  --md-sys-color-primary: #f5c451;
+  --md-sys-color-on-primary: #3f2600;
+  --md-sys-color-primary-container: #5c3900;
+  --md-sys-color-on-primary-container: #fff3ce;
 
   --md-sys-color-secondary: #5ac99e;
   --md-sys-color-on-secondary: #003824;
   --md-sys-color-secondary-container: #0e4430;
   --md-sys-color-on-secondary-container: #d7f5e8;
 
-  --md-sys-color-tertiary: #f2c14e;
-  --md-sys-color-on-tertiary: #3d2900;
-  --md-sys-color-tertiary-container: #473208;
-  --md-sys-color-on-tertiary-container: #fff2ce;
+  --md-sys-color-tertiary: #7ab2ff;
+  --md-sys-color-on-tertiary: #002d6b;
+  --md-sys-color-tertiary-container: #163668;
+  --md-sys-color-on-tertiary-container: #dceaff;
 
   --md-sys-color-error: #f27d93;
   --md-sys-color-on-error: #590b1e;
   --md-sys-color-error-container: #5e1526;
   --md-sys-color-on-error-container: #ffe3e9;
 
-  --md-sys-color-surface: #141518;
-  --md-sys-color-surface-container-lowest: #0f1013;
-  --md-sys-color-surface-container-low: #1b1d22;
-  --md-sys-color-surface-container: #22252c;
-  --md-sys-color-surface-container-high: #2a2e37;
+  --md-sys-color-surface: #161412;
+  --md-sys-color-surface-container-lowest: #11100e;
+  --md-sys-color-surface-container-low: #1e1c18;
+  --md-sys-color-surface-container: #26231e;
+  --md-sys-color-surface-container-high: #302c26;
 
-  --md-sys-color-on-surface: #f1f3f7;
-  --md-sys-color-on-surface-variant: #a9b0be;
-  --md-sys-color-outline: #757c8c;
-  --md-sys-color-outline-variant: #2e323d;
+  --md-sys-color-on-surface: #f4f1ea;
+  --md-sys-color-on-surface-variant: #b8b2a6;
+  --md-sys-color-outline: #827c71;
+  --md-sys-color-outline-variant: #36322b;
 }
 
 html,

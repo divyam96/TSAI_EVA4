@@ -52,7 +52,7 @@ queinb/
 
 - **Error Format:** `{ code: string, message: string, details?: Record<string, unknown>, retryable: boolean }`
 - **Validation:** Runtime Zod schemas defined in `packages/contracts` validated at every API route and extension-to-backend boundary.
-- **Config / Secrets:** `.env.example` at repo/app roots + typed env loader (`SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`); zero hardcoded secrets.
+- **Config / Secrets:** `.env.example` at repo/app roots + typed env loader (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`); zero hardcoded secrets.
 - **Auth & Privacy Boundary:** Incognito tabs, built-in sensitive domains (banking, personal email), and custom excluded domains are filtered inside `M2` *before* any `BrowsingEvent` is persisted or transmitted.
 - **Visual System (Material Design 3):** All UI surfaces in `M2` (`S1`, `S5`) and `M3` (`S2`–`S5`) must use the pure-white (`#FFFFFF`) Notion/Google-style canvas, Laotech Labs-inspired tonal CSS variables, typography scale, and accessible icon+text badges defined in `UI_GUIDELINES.md`.
 

@@ -122,7 +122,9 @@ export class SupabaseQueinbRepository implements QueinbApiClient {
   constructor(user: UserProfile) {
     const url = process.env.SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL;
     const key =
+      process.env.SUPABASE_SECRET_KEY ??
       process.env.SUPABASE_SERVICE_ROLE_KEY ??
+      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ??
       process.env.SUPABASE_ANON_KEY ??
       process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
@@ -131,7 +133,7 @@ export class SupabaseQueinbRepository implements QueinbApiClient {
         {
           code: 'CONFIG_ERROR',
           message:
-            'Supabase environment variables (SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY or SUPABASE_ANON_KEY) are required when QUEINB_DATA_MODE=supabase',
+            'Supabase environment variables (NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SECRET_KEY or NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) are required when QUEINB_DATA_MODE=supabase',
           retryable: false,
         },
         500

@@ -3,11 +3,11 @@
 > **Purpose:** Define the visual language, Material Design 3 (M3) color system, typography, elevation, shape, and component conventions shared across the Chrome extension (`S1`, `S5`) and the full-tab web dashboard (`S2`–`S5`).
 
 - **Upstream Sources:** `PDP.md` (`APPROVED`) + `UEP.md` (`APPROVED`)
-- **Design System:** **Material Design 3 (M3)** — pure white Notion/Google-style workspace canvas (`#FFFFFF`) with a restrained, harmonized four-hue palette inspired by **Laotech Labs** (Cobalt Azure, Botanical Emerald, Warm Saffron, and Rose-Crimson) rather than literal saturated logo colors.
+- **Design System:** **Material Design 3 (M3) — "Warm Hive Editorial"** — inspired by the **Queen Bee** (collecting, preserving, and nurturing knowledge for everyone) and the **Laotech Labs** 4-petal spectrum on a pure white (`#FFFFFF`) Notion/Google-style workspace canvas.
 - **Visual Discipline (90 / 8 / 2 Rule):**
-  - **90% Pure White & Cool Alabaster Neutrals (`#FFFFFF`, `#F8F9FA`, `#17191E`, `#E6E8EE`)** so Bookmark Cards and `User Insight` copy read effortlessly like Notion or Google Docs.
-  - **8% Whisper-Soft Tinted Containers (`#EDF4FF`, `#E8F7F0`, `#FFF8E6`)** for pills, active rail selection, and insight callouts.
-  - **2% Focused Chromatic Accents (`#1B6EF3`, `#10855B`, `#E8A817`, `#C92A4A`)** reserved strictly for primary actions, live capture signals, personal insights, and alerts.
+  - **90% Pure White & Warm Alabaster Neutrals (`#FFFFFF`, `#FAF9F5`, `#1C1915`, `#EAE6DC`)** so Bookmark Cards and `User Insight` copy feel serene and nurturing like crisp paper.
+  - **8% Whisper-Soft Tinted Containers (`#FFF6DB` Royal Honey, `#E8F6F0` Meadow Sage, `#EDF4FF` Sky Cobalt)** for pills, active rail selection, and insight callouts.
+  - **2% Focused Chromatic Accents (`#A66900` / `#EAB308`, `#107A55`, `#1B6EF3`, `#C92A4A`)** reserved strictly for primary actions, live capture signals, preserved insights, and alerts.
 
 ---
 
@@ -19,71 +19,71 @@ A logo mark relies on high-saturation primaries to stand out at small sizes, whe
 
 | Logo Inspiration | Evolved UI Hue | Design Rationale | M3 Role |
 | --- | --- | --- | --- |
-| **Blue Petal** | **Editorial Cobalt-Azure** (`#1B6EF3`) | Deeper, more authoritative than cyan-sky; pairs cleanly with `#FFFFFF` like modern Google Workspace | `primary` (Primary CTAs, active nav, `Project-level` badges) |
-| **Green Petal** | **Botanical Sage-Emerald** (`#10855B`) | Tempered from neon green into a calm teal-emerald; communicates "actively capturing" without visual noise | `secondary` (Active capture, `Email Group` sharing) |
-| **Gold Petal** | **Warm Saffron-Amber** (`#A66008` / `#E8A817`) | Softened into warm editorial highlighter ink; makes `User Insight` callouts feel natural on white paper | `tertiary` (`User Insight` accent, highlights, `Public` badge) |
+| **Gold Petal (Queen Bee Hero)** | **Royal Honey / Deep Amber** (`#A66900` / `#EAB308`) | Elevated from Laotech's gold into a WCAG AA warm amber that embodies Queen Bee preservation and warmth | `primary` (Primary CTAs, active nav, `User Insight` callout, focus rings) |
+| **Green Petal** | **Meadow Sage-Emerald** (`#107A55`) | Tempered from neon green into a calm botanical emerald; communicates living collection & sharing | `secondary` (Active capture, `Email Group` sharing) |
+| **Blue Petal** | **Sky Cobalt** (`#1B6EF3`) | Preserves Laotech's blue continuity for external links, `Public` badges, and exploration trails | `tertiary` (External links, `Public` project badge) |
 | **Crimson Petal** | **Velvet Rose-Crimson** (`#C92A4A`) | Refined from stark scarlet into a composed rose-crimson for clear, non-jarring validation and destructive states | `error` (Validation, failed sync/load, delete actions) |
-| **Charcoal & White** | **Soft Carbon (`#17191E`) on Pure White (`#FFFFFF`)** | Softened slightly from pure black to reduce halation while keeping crisp contrast on `#FFFFFF` | `onSurface` & `surface` |
+| **Charcoal & White** | **Warm Charcoal (`#1C1915`) on Pure White (`#FFFFFF`)** | Softly warmed neutrals (`#FAF9F5` rail, `#EAE6DC` borders) that stay crisp white like Notion/Google while feeling inviting | `onSurface` & `surface` |
 
-### 1.2 Light Mode Tokens (Default — Pure White Canvas)
+### 1.2 Light Mode Tokens (Default — Pure White Canvas + Warm Hive Neutrals)
 
 | M3 Token Role | Hex | Contrast / Usage in Queinb |
 | --- | --- | --- |
-| `primary` | `#1B6EF3` | Primary CTAs (**Save Bookmark**, **Sign In**, **Share**), active links, focus rings |
+| `primary` | `#A66900` | Primary CTAs (**Save Bookmark**, **Sign In**, **Share**), active nav, focus rings |
 | `onPrimary` | `#FFFFFF` | Text/icons on `primary` buttons |
-| `primaryContainer` | `#EDF4FF` | Selected `Theme`/`Project` pill, active left-rail item, `Project-level` badge fill |
-| `onPrimaryContainer` | `#0B3B8C` | Text/icons inside `primaryContainer` |
-| `secondary` | `#10855B` | Collaborative accents, `Private (Email Groups)` icon/text, active capture indicator |
+| `primaryContainer` | `#FFF6DB` | Selected `Theme`/`Project` pill, active left-rail item, `User Insight` callout wash |
+| `onPrimaryContainer` | `#472B00` | Text/icons inside `primaryContainer` |
+| `secondary` | `#107A55` | Collaborative accents, `Private (Email Groups)` icon/text, active capture indicator |
 | `onSecondary` | `#FFFFFF` | Text/icons on `secondary` |
-| `secondaryContainer` | `#E8F7F0` | Active `Capturing` status pill, collaborator invite chips |
-| `onSecondaryContainer` | `#0A4B33` | Text/icons inside `secondaryContainer` |
-| `tertiary` | `#A66008` | `User Insight` label/icon, `Public` badge text/icon |
+| `secondaryContainer` | `#E8F6F0` | Active `Capturing` status pill, collaborator invite chips |
+| `onSecondaryContainer` | `#09442E` | Text/icons inside `secondaryContainer` |
+| `tertiary` | `#1B6EF3` | External link accents, `Public` badge text/icon |
 | `onTertiary` | `#FFFFFF` | Text/icons on `tertiary` |
-| `tertiaryContainer` | `#FFF8E6` | Highlighted quote wash, `User Insight` tint, `Public` project chip background |
-| `onTertiaryContainer` | `#5C3400` | Text/icons inside `tertiaryContainer` |
+| `tertiaryContainer` | `#EDF4FF` | `Public` project chip background, explorer accents |
+| `onTertiaryContainer` | `#0B3B8C` | Text/icons inside `tertiaryContainer` |
 | `error` | `#C92A4A` | Failed save/load alerts, invalid email/domain validation, destructive confirm actions |
 | `onError` | `#FFFFFF` | Text/icons on `error` |
 | `errorContainer` | `#FDF0F3` | Inline error banners (**Retry Save**, **Retry Loading**) |
 | `onErrorContainer` | `#6E1126` | Text inside `errorContainer` |
 | `background` / `surface` | `#FFFFFF` | **Pure White** full-tab dashboard (`S2`) canvas & `S1` popover background (Notion / Google style) |
-| `surfaceContainerLowest` | `#FFFFFF` | Airtable-style `Bookmark Tile` cards, form inputs |
-| `surfaceContainerLow` | `#F8F9FA` | Left navigation rail (`S2`), `S3` extended `±5` context timeline backdrop |
-| `surfaceContainer` | `#F2F4F7` | Collapsed `±5` trail pill, hover states on rail items, skeleton loaders |
-| `surfaceContainerHigh` | `#EAECEF` | Active chip backgrounds, `Private` / `Personal` neutral pills |
-| `onSurface` | `#17191E` | Card titles, `User Insight` copy, primary readable prose |
-| `onSurfaceVariant` | `#5B616E` | Secondary metadata, timestamps, domain labels, helper text |
-| `outline` | `#8E95A4` | Focused input borders, outlined button strokes |
-| `outlineVariant` | `#E6E8EE` | Delicate `1px` Bookmark Card borders, section dividers, `±5` timeline connector line |
+| `surfaceContainerLowest` | `#FFFFFF` | Airtable-style `Bookmark Tile` cards (hover border `#E6C97A`), form inputs |
+| `surfaceContainerLow` | `#FAF9F5` | Warm alabaster left navigation rail (`S2`), `S3` extended `±5` context timeline backdrop |
+| `surfaceContainer` | `#F4F1E8` | Collapsed `±5` trail pill, hover states on rail items, skeleton loaders |
+| `surfaceContainerHigh` | `#ECE8DC` | Active chip backgrounds, `Private` / `Personal` neutral pills |
+| `onSurface` | `#1C1915` | Card titles, `User Insight` copy, primary readable prose |
+| `onSurfaceVariant` | `#5F5A50` | Secondary metadata, timestamps, domain labels, helper text |
+| `outline` | `#948E82` | Focused input borders, outlined button strokes |
+| `outlineVariant` | `#EAE6DC` | Warm hairline `1px` Bookmark Card borders, section dividers, `±5` timeline connector line |
 
-### 1.3 Dark Mode Tokens (Optional Toggle — Obsidian Slate)
+### 1.3 Dark Mode Tokens (Optional Toggle — Warm Obsidian)
 
 | M3 Token Role | Hex | Usage in Queinb |
 | --- | --- | --- |
-| `primary` | `#7AB2FF` | Primary CTAs, active nav icons, focus rings |
-| `onPrimary` | `#002D6B` | Text/icons on `primary` |
-| `primaryContainer` | `#163668` | Selected pills, `Project-level` badge fill |
-| `onPrimaryContainer` | `#DCEAFF` | Text/icons inside `primaryContainer` |
+| `primary` | `#F5C451` | Luminous honey primary CTAs, active nav icons, focus rings |
+| `onPrimary` | `#3F2600` | Text/icons on `primary` |
+| `primaryContainer` | `#5C3900` | Selected pills, `User Insight` callout wash |
+| `onPrimaryContainer` | `#FFF3CE` | Text/icons inside `primaryContainer` |
 | `secondary` | `#5AC99E` | Collaborative accents, `Private (Email Groups)` badge, active capture icon |
 | `onSecondary` | `#003824` | Text/icons on `secondary` |
 | `secondaryContainer` | `#0E4430` | Active `Capturing` pill, collaborator chips |
 | `onSecondaryContainer` | `#D7F5E8` | Text/icons inside `secondaryContainer` |
-| `tertiary` | `#F2C14E` | `User Insight` accent, highlighted quote marker, `Public` chip |
-| `onTertiary` | `#3D2900` | Text/icons on `tertiary` |
-| `tertiaryContainer` | `#473208` | Highlighted quote callout tint, `Public` chip background |
-| `onTertiaryContainer` | `#FFF2CE` | Text/icons inside `tertiaryContainer` |
+| `tertiary` | `#7AB2FF` | External link accents, `Public` chip |
+| `onTertiary` | `#002D6B` | Text/icons on `tertiary` |
+| `tertiaryContainer` | `#163668` | `Public` chip background |
+| `onTertiaryContainer` | `#DCEAFF` | Text/icons inside `tertiaryContainer` |
 | `error` | `#F27D93` | Error states and validation text |
 | `onError` | `#590B1E` | Text/icons on `error` |
 | `errorContainer` | `#5E1526` | Inline retry/error banners |
 | `onErrorContainer` | `#FFE3E9` | Text inside `errorContainer` |
-| `background` / `surface` | `#141518` | Obsidian dark mode canvas |
-| `surfaceContainerLowest` | `#0F1013` | Recessed input fields |
-| `surfaceContainerLow` | `#1B1D22` | Left navigation rail, `S3` context panel |
-| `surfaceContainer` | `#22252C` | Airtable-style `Bookmark Tile` cards, `S1` popover |
-| `surfaceContainerHigh` | `#2A2E37` | Modals (`S4`), drawers (`S3`), hover containers |
-| `onSurface` | `#F1F3F7` | Primary titles and `User Insight` copy |
-| `onSurfaceVariant` | `#A9B0BE` | URLs, timestamps, metadata |
-| `outline` | `#757C8C` | Input borders |
-| `outlineVariant` | `#2E323D` | Card borders, timeline connectors |
+| `background` / `surface` | `#161412` | Warm obsidian dark mode canvas |
+| `surfaceContainerLowest` | `#11100E` | Recessed input fields |
+| `surfaceContainerLow` | `#1E1C18` | Left navigation rail, `S3` context panel |
+| `surfaceContainer` | `#26231E` | Airtable-style `Bookmark Tile` cards, `S1` popover |
+| `surfaceContainerHigh` | `#302C26` | Modals (`S4`), drawers (`S3`), hover containers |
+| `onSurface` | `#F4F1EA` | Primary titles and `User Insight` copy |
+| `onSurfaceVariant` | `#B8B2A6` | URLs, timestamps, metadata |
+| `outline` | `#827C71` | Input borders |
+| `outlineVariant` | `#36322B` | Card borders, timeline connectors |
 
 ---
 
@@ -198,27 +198,27 @@ Per `UEP.md` accessibility rules, **color is never the sole indicator** — ever
 
 ```css
 :root {
-  /* Harmonized Accent Tokens (Laotech-Inspired) */
+  /* Warm Hive Editorial — Queen Bee × Laotech Labs Harmonized Accents */
   --queinb-accent-azure: #1b6ef3;
   --queinb-accent-emerald: #16a36e;
-  --queinb-accent-saffron: #e8a817;
+  --queinb-accent-saffron: #eab308;
   --queinb-accent-crimson: #c92a4a;
 
-  /* Material Design 3 — Light Mode (Pure White Canvas) */
-  --md-sys-color-primary: #1b6ef3;
+  /* Material Design 3 — Light Mode (Pure White Canvas + Warm Hive Neutrals) */
+  --md-sys-color-primary: #a66900;
   --md-sys-color-on-primary: #ffffff;
-  --md-sys-color-primary-container: #edf4ff;
-  --md-sys-color-on-primary-container: #0b3b8c;
+  --md-sys-color-primary-container: #fff6db;
+  --md-sys-color-on-primary-container: #472b00;
 
-  --md-sys-color-secondary: #10855b;
+  --md-sys-color-secondary: #107a55;
   --md-sys-color-on-secondary: #ffffff;
-  --md-sys-color-secondary-container: #e8f7f0;
-  --md-sys-color-on-secondary-container: #0a4b33;
+  --md-sys-color-secondary-container: #e8f6f0;
+  --md-sys-color-on-secondary-container: #09442e;
 
-  --md-sys-color-tertiary: #a66008;
+  --md-sys-color-tertiary: #1b6ef3;
   --md-sys-color-on-tertiary: #ffffff;
-  --md-sys-color-tertiary-container: #fff8e6;
-  --md-sys-color-on-tertiary-container: #5c3400;
+  --md-sys-color-tertiary-container: #edf4ff;
+  --md-sys-color-on-tertiary-container: #0b3b8c;
 
   --md-sys-color-error: #c92a4a;
   --md-sys-color-on-error: #ffffff;
@@ -227,46 +227,46 @@ Per `UEP.md` accessibility rules, **color is never the sole indicator** — ever
 
   --md-sys-color-surface: #ffffff;
   --md-sys-color-surface-container-lowest: #ffffff;
-  --md-sys-color-surface-container-low: #f8f9fa;
-  --md-sys-color-surface-container: #f2f4f7;
-  --md-sys-color-surface-container-high: #eaecef;
+  --md-sys-color-surface-container-low: #faf9f5;
+  --md-sys-color-surface-container: #f4f1e8;
+  --md-sys-color-surface-container-high: #ece8dc;
 
-  --md-sys-color-on-surface: #17191e;
-  --md-sys-color-on-surface-variant: #5b616e;
-  --md-sys-color-outline: #8e95a4;
-  --md-sys-color-outline-variant: #e6e8ee;
+  --md-sys-color-on-surface: #1c1915;
+  --md-sys-color-on-surface-variant: #5f5a50;
+  --md-sys-color-outline: #948e82;
+  --md-sys-color-outline-variant: #eae6dc;
 }
 
 .dark {
-  --md-sys-color-primary: #7ab2ff;
-  --md-sys-color-on-primary: #002d6b;
-  --md-sys-color-primary-container: #163668;
-  --md-sys-color-on-primary-container: #dceaff;
+  --md-sys-color-primary: #f5c451;
+  --md-sys-color-on-primary: #3f2600;
+  --md-sys-color-primary-container: #5c3900;
+  --md-sys-color-on-primary-container: #fff3ce;
 
   --md-sys-color-secondary: #5ac99e;
   --md-sys-color-on-secondary: #003824;
   --md-sys-color-secondary-container: #0e4430;
   --md-sys-color-on-secondary-container: #d7f5e8;
 
-  --md-sys-color-tertiary: #f2c14e;
-  --md-sys-color-on-tertiary: #3d2900;
-  --md-sys-color-tertiary-container: #473208;
-  --md-sys-color-on-tertiary-container: #fff2ce;
+  --md-sys-color-tertiary: #7ab2ff;
+  --md-sys-color-on-tertiary: #002d6b;
+  --md-sys-color-tertiary-container: #163668;
+  --md-sys-color-on-tertiary-container: #dceaff;
 
   --md-sys-color-error: #f27d93;
   --md-sys-color-on-error: #590b1e;
   --md-sys-color-error-container: #5e1526;
   --md-sys-color-on-error-container: #ffe3e9;
 
-  --md-sys-color-surface: #141518;
-  --md-sys-color-surface-container-lowest: #0f1013;
-  --md-sys-color-surface-container-low: #1b1d22;
-  --md-sys-color-surface-container: #22252c;
-  --md-sys-color-surface-container-high: #2a2e37;
+  --md-sys-color-surface: #161412;
+  --md-sys-color-surface-container-lowest: #11100e;
+  --md-sys-color-surface-container-low: #1e1c18;
+  --md-sys-color-surface-container: #26231e;
+  --md-sys-color-surface-container-high: #302c26;
 
-  --md-sys-color-on-surface: #f1f3f7;
-  --md-sys-color-on-surface-variant: #a9b0be;
-  --md-sys-color-outline: #757c8c;
-  --md-sys-color-outline-variant: #2e323d;
+  --md-sys-color-on-surface: #f4f1ea;
+  --md-sys-color-on-surface-variant: #b8b2a6;
+  --md-sys-color-outline: #827c71;
+  --md-sys-color-outline-variant: #36322b;
 }
 ```

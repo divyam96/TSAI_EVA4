@@ -84,7 +84,7 @@ export function BookmarkCard({
   return (
     <article
       aria-label={`Bookmark card: ${card.title}`}
-      className="group flex flex-col justify-between rounded-[12px] border border-md-outline-variant bg-md-surface-lowest p-4 transition-all duration-150 hover:shadow-[0_2px_8px_rgba(23,25,30,0.05)]"
+      className="group flex flex-col justify-between rounded-[12px] border border-md-outline-variant bg-md-surface-lowest p-4 transition-all duration-150 hover:border-[#E6C97A] hover:shadow-[0_2px_10px_rgba(166,105,0,0.07)]"
     >
       <div>
         {/* Card Header: Title, Domain Link, Creator Actions */}
@@ -178,9 +178,9 @@ export function BookmarkCard({
           {hasInsight ? (
             <div
               data-testid="user-insight-block"
-              className="rounded-[8px] border-l-[2.5px] border-l-accent-saffron bg-md-tertiary-container/60 px-3 py-2.5"
+              className="rounded-[8px] border-l-[2.5px] border-l-accent-saffron bg-md-primary-container/55 px-3 py-2.5"
             >
-              <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-md-tertiary">
+              <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-md-primary">
                 User Insight
               </p>
               <p className="whitespace-pre-wrap text-[14px] leading-[21px] text-md-on-surface">
