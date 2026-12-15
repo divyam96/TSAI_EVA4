@@ -1,0 +1,77 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+:root{
+  --primary:#a66900;--primary-c:#fff6db;--on-primary-c:#472b00;
+  --secondary:#107a55;--secondary-c:#e8f6f0;--tertiary:#1b6ef3;--tertiary-c:#edf4ff;
+  --saffron:#eab308;--surface:#fff;--low:#faf9f5;--cont:#f4f1e8;--high:#ece8dc;
+  --on:#1c1915;--var:#5f5a50;--outline:#948e82;--ov:#eae6dc;
+}
+*{box-sizing:border-box;margin:0}
+body{width:1280px;height:720px;overflow:hidden;background:var(--surface);color:var(--on);
+ font-family:Inter,Roboto,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;position:relative}
+.bg{position:absolute;inset:0;background:
+ radial-gradient(circle at 92% 8%,var(--primary-c) 0,transparent 45%),
+ radial-gradient(circle at 0% 100%,var(--low) 0,transparent 50%)}
+.brand{position:absolute;left:64px;top:52px;display:flex;align-items:center;gap:14px}
+.logo{width:52px;height:52px;border-radius:14px;background:var(--primary-c);display:flex;align-items:center;justify-content:center}
+.brand span{font-size:30px;font-weight:600;letter-spacing:-.02em}
+.left{position:absolute;left:64px;top:150px;width:600px}
+.pill{display:inline-flex;gap:8px;align-items:center;background:var(--primary-c);color:var(--on-primary-c);
+ font-weight:600;font-size:18px;padding:8px 16px;border-radius:10px}
+h1{font-size:70px;line-height:1;font-weight:800;letter-spacing:-.04em;margin:20px 0 18px;white-space:nowrap}
+h1 em{font-style:normal;color:var(--primary)}
+p.sub{font-size:24px;line-height:1.35;color:var(--var);font-weight:500;width:500px}
+.chips{display:flex;gap:10px;margin-top:24px}
+.chip{font-size:17px;font-weight:600;padding:8px 14px;border-radius:10px;display:inline-flex;gap:6px;align-items:center}
+.demo{position:absolute;left:64px;bottom:48px;background:var(--on);color:#fff;font-weight:700;font-size:22px;
+ padding:12px 22px;border-radius:12px;display:flex;gap:10px;align-items:center}
+.card{position:absolute;background:#fff;border:1px solid var(--ov);border-radius:16px;box-shadow:0 12px 36px rgba(71,43,0,.14);padding:20px}
+.c1{left:680px;top:70px;width:530px;transform:rotate(1.5deg)}
+.c2{left:720px;top:360px;width:500px;transform:rotate(-1.5deg)}
+.card h3{font-size:22px;font-weight:700;margin:10px 0 6px;letter-spacing:-.01em}
+.dom{font-size:14px;color:var(--outline);font-weight:500}
+.insight{background:var(--primary-c);color:var(--on-primary-c);border-radius:10px;padding:12px 14px;font-size:17px;line-height:1.4;font-weight:500;margin-top:10px}
+.badge{display:inline-flex;gap:5px;align-items:center;border-radius:8px;padding:4px 10px;font-size:13px;font-weight:600}
+.trail{display:flex;align-items:center;gap:6px;margin-top:14px}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--high)}
+.dot.on{background:var(--primary);width:16px;height:16px}
+.trail small{margin-left:8px;font-size:14px;color:var(--var);font-weight:600}
+.row{display:flex;gap:8px;align-items:center}
+</style></head><body>
+<div class="bg"></div>
+<div class="brand">
+ <div class="logo"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" style="color:var(--primary)">
+  <circle cx="12" cy="3.6" r="1.7" fill="#eab308"/>
+  <path d="M12 6.8L18.5 10.5V17.9L12 21.6L5.5 17.9V10.5L12 6.8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="#fff6db"/>
+  <circle cx="12" cy="14.2" r="2.1" fill="currentColor"/></svg></div>
+ <span>Queinb</span>
+</div>
+<div class="left">
+ <div class="pill">⬡ Chrome extension + project workspace</div>
+ <h1>Bookmarks that<br><em>remember</em> why.</h1>
+ <p class="sub">Save pages with your insight and the ±5 browsing trail around them.</p>
+ <div class="chips">
+  <span class="chip" style="background:var(--secondary-c);color:#09442e">Shared Projects</span>
+  <span class="chip" style="background:var(--tertiary-c);color:#0b3b8c">Privacy controls</span>
+ </div>
+</div>
+<div class="demo">▶ Live Demo</div>
+
+<div class="card c1">
+ <div class="row"><span class="badge" style="background:var(--primary-c);color:var(--on-primary-c)">▤ Project-level</span>
+  <span class="badge" style="background:var(--secondary-c);color:#09442e">Theme · Extensions</span></div>
+ <h3>Designing resilient MV3 service workers</h3>
+ <div class="dom">developer.chrome.com</div>
+ <div class="insight">“Keep state in storage, not memory — workers get killed after 30s idle.”</div>
+ <div class="trail"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><small>±5 browsing trail</small></div>
+</div>
+<div class="card c2">
+ <div class="row"><span class="badge" style="background:var(--high);color:var(--var)">🔒 Private</span>
+  <span class="badge" style="background:var(--tertiary-c);color:#0b3b8c">Task · Capture engine</span></div>
+ <h3>Partitioning browsing events by dwell time</h3>
+ <div class="dom">web.dev</div>
+ <div class="insight">“Split sessions per site + active interval; skip banking &amp; email.”</div>
+ <div class="trail"><span class="dot"></span><span class="dot"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><small>Browse earlier / later</small></div>
+</div>
+</body></html>
