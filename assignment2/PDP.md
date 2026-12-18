@@ -4,7 +4,7 @@
 
 - **Rule:** Stay in the "what & why" layer. The only technical note is the prototype AI approach in Section 5.7.
 - **Stage:** Prototype (₹0 budget). AI is called through **our own Python functions** that stream and validate JSON. No OpenRouter.
-- **Status:** `RESOLVED` *(all open questions closed — awaiting your sign-off)*
+- **Status:** `APPROVED` *(all open questions closed and signed off)*
 
 ---
 
@@ -384,7 +384,7 @@ flowchart LR
 
 ## Sign-Off Gate
 
-- [ ] Does this reflect my mental model of QueinB?
-- [ ] Is the scope tight, with export and other items clearly saved for later?
-- [ ] Are all terms defined consistently?
-- [ ] Ready to create `UEP.md` from this PDP
+- [x] Does this reflect my mental model of QueinB?
+- [x] Is the scope tight, with export and other items clearly saved for later?
+- [x] Are all terms defined consistently?
+- [x] Ready to create `UEP.md` from this PDP

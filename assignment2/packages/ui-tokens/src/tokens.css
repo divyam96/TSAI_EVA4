@@ -1,0 +1,108 @@
+/* QueinB — Material Design 3 "Saffron Hive & Mandala Editorial" Tokens
+   Tibetan Five-Element Mineral Pigments × Naturalist Beehive Palette */
+
+:root {
+  --queinb-accent-saffron: #d98a00;
+  --queinb-accent-turquoise: #0e6f5c;
+  --queinb-accent-lapis: #1e5aa8;
+  --queinb-accent-maroon: #a3243b;
+  --queinb-border-honey-hover: #dfc07a;
+
+  /* Light Mode — Pure White Canvas + Lokta-Beeswax Neutrals */
+  --md-sys-color-primary: #9e5a00;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #fff4d6;
+  --md-sys-color-on-primary-container: #422400;
+
+  --md-sys-color-secondary: #0e6f5c;
+  --md-sys-color-on-secondary: #ffffff;
+  --md-sys-color-secondary-container: #e5f5f0;
+  --md-sys-color-on-secondary-container: #073d32;
+
+  --md-sys-color-tertiary: #1e5aa8;
+  --md-sys-color-on-tertiary: #ffffff;
+  --md-sys-color-tertiary-container: #eaf2fd;
+  --md-sys-color-on-tertiary-container: #0c2e5e;
+
+  --md-sys-color-error: #a3243b;
+  --md-sys-color-on-error: #ffffff;
+  --md-sys-color-error-container: #fdecef;
+  --md-sys-color-on-error-container: #5c0e1d;
+
+  --md-sys-color-surface: #ffffff;
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #faf7f0;
+  --md-sys-color-surface-container: #f3efe4;
+  --md-sys-color-surface-container-high: #eae3d5;
+
+  --md-sys-color-on-surface: #1e1a16;
+  --md-sys-color-on-surface-variant: #5e574d;
+  --md-sys-color-outline: #91887b;
+  --md-sys-color-outline-variant: #e5ddd0;
+}
+
+.dark {
+  /* Dark Mode — Butter-Lamp Obsidian */
+  --queinb-accent-saffron: #f2bc4b;
+  --queinb-accent-turquoise: #55c6ae;
+  --queinb-accent-lapis: #7eb2f7;
+  --queinb-accent-maroon: #f08094;
+  --queinb-border-honey-hover: #7a5618;
+
+  --md-sys-color-primary: #f2bc4b;
+  --md-sys-color-on-primary: #3b2000;
+  --md-sys-color-primary-container: #543000;
+  --md-sys-color-on-primary-container: #fff1cc;
+
+  --md-sys-color-secondary: #55c6ae;
+  --md-sys-color-on-secondary: #00362b;
+  --md-sys-color-secondary-container: #0b4337;
+  --md-sys-color-on-secondary-container: #d4f5ec;
+
+  --md-sys-color-tertiary: #7eb2f7;
+  --md-sys-color-on-tertiary: #052a5e;
+  --md-sys-color-tertiary-container: #133463;
+  --md-sys-color-on-tertiary-container: #dceaff;
+
+  --md-sys-color-error: #f08094;
+  --md-sys-color-on-error: #570a1b;
+  --md-sys-color-error-container: #591423;
+  --md-sys-color-on-error-container: #ffe2e7;
+
+  --md-sys-color-surface: #151210;
+  --md-sys-color-surface-container-lowest: #100e0c;
+  --md-sys-color-surface-container-low: #1d1916;
+  --md-sys-color-surface-container: #25211d;
+  --md-sys-color-surface-container-high: #302b25;
+
+  --md-sys-color-on-surface: #f4efe6;
+  --md-sys-color-on-surface-variant: #b9b0a2;
+  --md-sys-color-outline: #80786c;
+  --md-sys-color-outline-variant: #36302a;
+}
+
+@keyframes queinb-nectar-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.queinb-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--md-sys-color-surface-container) 15%,
+    var(--md-sys-color-primary-container) 50%,
+    var(--md-sys-color-surface-container) 85%
+  );
+  background-size: 200% 100%;
+  animation: queinb-nectar-shimmer 1.6s cubic-bezier(0.2, 0, 0, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .queinb-shimmer {
+    animation: none;
+  }
+}

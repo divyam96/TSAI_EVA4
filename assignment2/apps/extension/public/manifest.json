@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "QueinB — Research Hive & Attention Capture",
+  "version": "2.0.0",
+  "description": "Continuous research capture with on-device Attention-Weighted Context Pruning, Guard-Bee privacy exclusions, Click-Links, and <10s Hive bookmarking.",
+  "permissions": ["storage", "tabs", "activeTab"],
+  "host_permissions": ["http://localhost:3002/*"],
+  "action": {
+    "default_title": "QueinB — Save to Hive",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

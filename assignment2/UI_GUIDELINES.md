@@ -2,7 +2,7 @@
 
 > **Purpose:** Define the visual language, Material Design 3 (M3) color system, typography, shape, elevation, and component conventions shared across the Chrome extension (`S1`, `S5`) and the full-tab web dashboard (`S2`–`S7`).
 
-- **Upstream Sources:** [`PDP.md`](./PDP.md) (`RESOLVED`) + [`UEP.md`](./UEP.md) (`DRAFT`)
+- **Upstream Sources:** [`PDP.md`](./PDP.md) (`APPROVED`) + [`UEP.md`](./UEP.md) (`APPROVED`)
 - **Design System:** **Material Design 3 (M3) — "Saffron Hive & Mandala Editorial"** — blending the mineral pigment palette and calm manuscript clarity of **Tibetan Buddhism & Buddhist mythology** with the organic, structured warmth of a **naturalist beehive**.
 - **Visual Discipline (90 / 8 / 2 Rule):**
   - **90% Pure White & Lokta-Beeswax Neutrals (`#FFFFFF`, `#FAF7F0`, `#F3EFE4`, `#1E1A16`)** so Bookmark Tiles, `User Insight` notes, and long-form `Understanding Tab` / `Catch-Up Brief` folios feel serene like handmade paper.
@@ -182,7 +182,7 @@ Per `UEP.md` accessibility rules, **color is never the sole indicator** — ever
 | `titleSmall` | `14px / 20px` | `600` | Left-rail `Theme` headings, `S3` Page Part / Personal Part subheaders |
 | `bodyMedium` | `14px / 22px` | `400` | **`User Insight`**, AI Summary, `S6` Understanding narrative, `S7` Catch-Up Brief prose |
 | `bodySmall` | `12px / 18px` | `400` | `±5` AI Trail Summaries, helper text, privacy notices, empty states |
-| `labelMedium` | `12px / 16px` | `500` | Project tabs (`Cards` / `Understanding` / `Catch-Up Brief`), chips, visibility & AI badges, buttons |
+| `labelMedium` | `12px / 16px` | `500` | Project tabs (`Catch-Up Brief` / `Cards` / `Understanding`), chips, visibility & AI badges, buttons |
 | `labelSmall` | `11px / 14px` | `500` | Monospace domain/dwell tags (`arxiv.org · 4m 12s`), `"Last updated"` timestamps |
 
 ---
@@ -216,10 +216,10 @@ Per `UEP.md` accessibility rules, **color is never the sole indicator** — ever
 | QueinB UI Element | M3 Component Pattern | Behavior / Rules |
 | :--- | :--- | :--- |
 | **Save Bookmark / Save Changes / Share** | **Filled Button** (`primary`) | High-emphasis Saffron Honey (`#9E5A00`); non-blocking inline progress |
-| **Open Dashboard / Refresh Brief / Regenerate** | **Filled Tonal Button** (`primaryContainer` / `secondaryContainer`) | Medium-emphasis navigation or AI refresh actions |
+| **Open Dashboard / Catch Up / Refresh Understanding / Regenerate** | **Filled Tonal Button** (`primaryContainer` / `secondaryContainer`) | Medium-emphasis navigation (including **Catch Up** button next to Project title) or AI refresh actions |
 | **Exclude Domain / Cancel / Browse Earlier** | **Outlined Button** (`outline`) | Low-emphasis utility actions |
 | **Edit / Pin / Confirm / Dispute / Undo** | **Text Button** | Inline card, folio, or toast action (`>= 36px` click target) |
-| **Project Mode Tabs (`Cards` \| `Understanding` \| `Catch-Up Brief`)** | **M3 Primary Tabs** | Active saffron underline (`3px`, `primary`) + bold label; `Understanding` tab carries a subtle lock icon |
+| **Project Mode Tabs (`Catch-Up Brief` \| `Cards` \| `Understanding`)** | **M3 Primary Tabs** | Active saffron underline (`3px`, `primary`) + bold label; `Understanding` tab carries a subtle lock icon |
 | **Theme / Project / Task Tags & Filters** | **Filter Chips & Input Chips** | `32px` height, `8px` radius, checkmark selected state |
 | **`S2` Sidebar** | **M3 Navigation Drawer / Rail** | `#FAF7F0` Lokta-parchment background; active Project highlighted with `primaryContainer` (`#FFF4D6`) pill |
 | **`S3` Card Detail & Extended Trail** | **M3 Docked/Modal Side Sheet** | `500px–580px` right drawer (`#FFFFFF`); `Esc` closes; preserves `S2` scroll position |

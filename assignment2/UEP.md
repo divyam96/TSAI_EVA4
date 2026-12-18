@@ -2,9 +2,9 @@
 
 > **Purpose:** Translate `PDP.md` into a clear, end-to-end blueprint of how users experience QueinB — every surface, journey, state, and piece of feedback — before defining visual tokens (`UI_GUIDELINES.md`) or implementation modules.
 
-- **Upstream Source:** [`PDP.md`](./PDP.md) *(Status: `RESOLVED` — every surface and flow here traces directly to a PDP pillar)*
+- **Upstream Source:** [`PDP.md`](./PDP.md) *(Status: `APPROVED` — every surface and flow here traces directly to a PDP pillar)*
 - **Rule:** Focus on user perception, surfaces, flows, states, and feedback — not implementation frameworks or databases.
-- **Status:** `DRAFT` *(Section 8 UX clarifications ready for your quick sign-off before `UI_GUIDELINES.md`)*
+- **Status:** `APPROVED` *(Section 8 UX clarifications integrated and signed off)*
 
 ---
 
@@ -47,12 +47,12 @@
 | Surface ID | Name | Purpose | Reached From | Leads To | PDP Pillar Ref |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `S1` | **Extension Capture & Quick-Bookmark Popover** | Shows live Capture (`On`/`Off`/`Excluded`/`Incognito`) and AI (`On`/`Off`) status pills, one-click domain exclusion, and fast in-flow bookmarking with `User Insight`, `Theme / Project / Task`, and `Private` vs `Project-level` toggle | Chrome toolbar icon, keyboard shortcut, or right-click page/highlight menu | `S2` (Open Dashboard), `S3` (Open saved card), `S5` (Settings) | Pillars 1, 2, 3 |
-| `S2` | **Full-Tab Project Dashboard ("The Hive")** | Primary workspace with left rail (`Themes` → `Projects`) and Project tabs (**Cards**, **Understanding**, **Catch-Up Brief**). Displays Airtable-Card-style `Bookmark Tiles` with link, `User Insight`, live-streaming AI Summary, "AI-drafted" + "Last updated" metadata, and collapsed 1-line AI Trail Summary | `S1` ("Open Dashboard"), browser bookmark/tab, or shared Project invite link | `S3` (Card Detail), `S4` (Share & Members), `S5` (Settings), `S6` (Understanding Tab), `S7` (Catch-Up Brief) | Pillars 3, 4, 6 |
+| `S2` | **Full-Tab Project Dashboard ("The Hive")** | Primary workspace with left rail (`Themes` → `Projects`), a prominent **Catch Up** button next to the Project title, and Project tabs (**Catch-Up Brief**, **Cards**, **Understanding**). Displays Airtable-Card-style `Bookmark Tiles` with link, `User Insight`, live-streaming AI Summary, "AI-drafted" + "Last updated" metadata, and collapsed 1-line AI Trail Summary | `S1` ("Open Dashboard"), browser bookmark/tab, or shared Project invite link | `S3` (Card Detail), `S4` (Share & Members), `S5` (Settings), `S6` (Understanding Tab), `S7` (Catch-Up Brief) | Pillars 3, 4, 6 |
 | `S3` | **Card Detail, Knowledge Card & Extended Trail Drawer** | Slide-over detail view for a single bookmark: editable `User Insight`, full Knowledge Card (**Page Part**: Summary & Key Claims; **Personal Part**: Takeaways, Concepts, Reading Depth, Connections) with inline edit/pinning and Regenerate, plus the expandable `±5` trail with 1-line AI summaries, **Click-Linked Pages**, and "Browse earlier/later" | Clicking any card or "Expand trail" in `S2`, clicking a card in `S7`'s Reading Path, or "Open Card" from `S1` toast | `S2` / `S7` (close drawer), external source URL (new tab) | Pillars 2, 4, 7 |
 | `S4` | **Project Sharing, Roles & Access Modal** | `Project Admin` control center to switch Project visibility (`Personal`, `Private [Email Groups]`, `Public`), invite/remove members, promote/demote Admins, and copy share links | "Share & Members" button in `S2` Project header (Admin controls; read-only roster for non-Admins) | `S2` | Pillar 3 |
 | `S5` | **Capture, AI & Privacy Settings** | Master **Capture On/Off** and **AI Processing On/Off** toggles, built-in guard-bee exclusions (Incognito, Banking, Personal Email), custom excluded domains list, on-device pruning transparency note, prototype free-tier privacy notice, and daily AI quota indicator | Gear icon in `S1` or Settings link in `S2` left rail | `S2` | Pillars 1, 7 |
 | `S6` | **Understanding Tab** *(Private, per-user, per-project)* | Plain-words narrative of what the user has understood so far relative to the project goal (solid grasp, partial view, unexplored areas), with inline **Understanding Correction** controls (Confirm, Dispute, Rewrite) that persist across future updates | **Understanding** tab in `S2` Project header (visible only to the signed-in user for their own view) | `S2` (Cards tab), `S3` (linked cards referenced in the narrative) | Pillars 5, 7 |
-| `S7` | **Project Catch-Up Brief** *(Shared Project tab — "The Waggle Dance")* | Streams the team's **Collective Understanding** ("honey"), **Where Each Member Stands** (descriptive, never ranked), **Your Position & Gaps**, and a clickable **Suggested Reading Path** of teammates' `Project-level` cards | **Catch-Up Brief** tab in `S2` Project header (for shared Projects) | `S3` (clicking any card in the Reading Path), `S2` (Cards tab) | Pillars 5, 7 |
+| `S7` | **Project Catch-Up Brief** *(Shared Project tab — "The Waggle Dance")* | Streams the team's **Collective Understanding** ("honey"), **Where Each Member Stands** (descriptive, never ranked), **Your Position & Gaps**, and a clickable **Suggested Reading Path** of teammates' `Project-level` cards | **Catch Up** button next to Project title in `S2` or **Catch-Up Brief** tab in `S2` Project header | `S3` (clicking any card in the Reading Path), `S2` (Cards tab) | Pillars 5, 7 |
 
 ### Navigation Model
 
@@ -72,7 +72,7 @@ flowchart LR
 - **In-Browser (`S1`):** Single-level floating popover anchored to the toolbar; never navigates away from the active reading tab unless the user clicks **Open Dashboard (`S2`)**.
 - **Full-Tab Dashboard (`S2`):** Two-pane layout:
     - **Left Navigation Rail:** Quick views (`All My Bookmarks`, `Private Only`), collapsible `Themes` → `Projects` tree (with `Personal` / `Email Group` / `Public` badges and `+ New Theme / Project`), and `Settings (S5)`.
-    - **Main Canvas:** Breadcrumb (`Theme > Project`), Project-level mode tabs (**Cards** | **Understanding** | **Catch-Up Brief**), Admin **Share & Members (`S4`)** button, subtle **Refresh Project Understanding** status/action, Task & visibility filters (`All Visible` / `Private` / `Project-level`), and the responsive card grid.
+    - **Main Canvas:** Breadcrumb (`Theme > Project`), Project title paired with a direct **Catch Up** button (when viewing cards), Project-level mode tabs ordered **Catch-Up Brief** | **Cards** | **Understanding**, quiet **Refresh Understanding** button + background refresh status pill, Admin **Share & Members (`S4`)** button, Task & visibility filters (`All Visible` / `Private` / `Project-level`), and the responsive card grid.
     - **Overlays (`S3`, `S4`):** Slide-over drawer and modal keep the user anchored in their current tab without losing scroll position.
 
 ---
@@ -125,7 +125,7 @@ flowchart LR
 - **Trigger:** A member joins a shared Project late, returns after a break, or wants to see where the team stands.
 - **Preconditions:** Shared Project (`Private [Email Groups]` or `Public`) with at least one `Project-level` Knowledge Card.
 - **Happy Path:**
-    1. **User:** Clicks the **Catch-Up Brief** tab (`S7`) in the `S2` Project header → **QueinB:** Streams the Project Catch-Up Brief live (showing a privacy note: *"Built only from Project-level cards"*):
+    1. **User:** Clicks the **Catch Up** button next to the Project title (while viewing cards) or selects the **Catch-Up Brief** tab (`S7`) in the `S2` Project header → **QueinB:** Streams the Project Catch-Up Brief live (showing a privacy note: *"Built only from Project-level cards"*):
         - **Collective Understanding:** What the team understands as a whole.
         - **Where Each Member Stands:** Each contributor's focus area and recent understanding progress (descriptive, never ranked or scored).
         - **Your Position & Gaps:** How the viewer's understanding compares to the hive's collective understanding.
@@ -205,37 +205,21 @@ flowchart LR
 
 ---
 
-## 8. Targeted UX Clarifications (For Your Sign-Off)
+## 8. Targeted UX Clarifications (Resolved)
 
-Each has a suggested default — accept as-is or tell me what to adjust before we write `UI_GUIDELINES.md`:
+All UX clarifications are confirmed and integrated into Sections 3–6 above:
 
-1. **Where do `Understanding` (`S6`) and `Catch-Up Brief` (`S7`) live?**
-   *Suggested:* As three top-level tabs inside each Project header: **Cards** | **Understanding** | **Catch-Up Brief**.
-   - ***Catch-Up Brief**.| **Cards** | **Understanding*** 
-   - *Also have acatchup button next near the project title within which  you have the cards displayed.*
-2. **How should streaming JSON appear to the user?**
-   *Suggested:* Never show raw JSON syntax. Show a clean live-streaming shimmer/progress per section and reveal readable text as validated fields complete.
-
-   *Go with the suggested answer*
-3. **Manual trigger for Project-Wide Card Refresh:**
-   *Suggested:* Keep automatic batched background refreshes, plus a quiet **"Refresh Understanding"** button in the `S2` Project header if the user wants an immediate update.
-
-   *Yes*
-4. **`Public` Project visitors and `S7` (Catch-Up Brief):**
-   *Suggested:* Signed-in non-member visitors can read **Collective Understanding** and **Where Each Member Stands** read-only (hiding `S6` and personalized gaps).
-
-   Correct
-5. **Default Bookmark Visibility on Shared Projects (`S1`):**
-   *Suggested:* Default to `Project-level` when saving into an already-shared Project (`Email Groups` or `Public`), and `Private` in a `Personal` Project — always one-click toggleable.
-
-   *Go with suggestion*
-
+1. **Project Header Tabs & Quick Catch-Up Action (`S2`, `S6`, `S7`):** Project-level tabs are ordered **Catch-Up Brief** | **Cards** | **Understanding**, and a dedicated **Catch Up** button sits right next to the Project title when cards are displayed so teammates can jump straight into the brief in one click.
+2. **Streaming JSON Presentation (`S2`, `S3`, `S6`, `S7`):** Raw JSON syntax is never shown. Surfaces display a clean live-streaming shimmer/progress per section and reveal readable text progressively as validated fields complete.
+3. **Manual & Automatic Project-Wide Refresh (`S2`):** Automatic batched background refreshes are paired with a quiet **"Refresh Understanding"** button in the `S2` Project header for immediate on-demand updates.
+4. **`Public` Project Visitor Access to `S7` (`Catch-Up Brief`):** Signed-in non-member visitors on `Public` Projects can read **Collective Understanding** and **Where Each Member Stands** read-only, while `S6` (`Understanding Tab`) and personalized gaps remain hidden.
+5. **Default Bookmark Visibility (`S1`):** Saving into an already-shared Project (`Email Groups` or `Public`) defaults to `Project-level`; saving into a `Personal` Project defaults to `Private` — both remain one-click toggleable.
 
 ---
 
 ## Sign-Off Gate
 
-- [ ] Section 8 UX clarifications confirmed
-- [ ] Can I walk through every core user journey end-to-end without ambiguity?
-- [ ] Are all empty, streaming, degraded, and error states clearly defined?
-- [ ] Ready to create `UI_GUIDELINES.md` from this UEP
+- [x] Section 8 UX clarifications confirmed
+- [x] Can I walk through every core user journey end-to-end without ambiguity?
+- [x] Are all empty, streaming, degraded, and error states clearly defined?
+- [x] Ready to create `UI_GUIDELINES.md` and `PROJECT_PLAN.md` from this UEP

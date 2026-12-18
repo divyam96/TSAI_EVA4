@@ -1,0 +1,25 @@
+{
+  "name": "queinb-hive",
+  "version": "2.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:web": "npm --workspace @queinb/web run dev",
+    "dev:ext": "npm --workspace @queinb/extension run dev",
+    "build:packages": "npm --workspace @queinb/ui-tokens run build && npm --workspace @queinb/contracts run build",
+    "build:web": "npm run build:packages && npm --workspace @queinb/web run build",
+    "build:ext": "npm run build:packages && npm --workspace @queinb/extension run build",
+    "build": "npm run build:packages && npm --workspace @queinb/web run build && npm --workspace @queinb/extension run build",
+    "typecheck": "npm run build:packages && npm --workspace @queinb/contracts run typecheck && npm --workspace @queinb/web run typecheck && npm --workspace @queinb/extension run typecheck",
+    "test:js": "npm --workspace @queinb/contracts run test && npm --workspace @queinb/extension run test && npm --workspace @queinb/web run test",
+    "test:py": ".venv/bin/pytest services/ai-engine/tests -v",
+    "test": "npm run test:js && npm run test:py"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  }
+}
