@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "QueinB — Agentic Research Hive (v3)",
+  "version": "3.0.0",
+  "description": "Worker-Bee foraging capture with Intent-Aware Guard Bees, Local Wisdom (Three Winds), Wisdom Ribbon, and Comb Organizer.",
+  "permissions": ["activeTab", "storage", "tabs"],
+  "host_permissions": ["http://localhost:3003/*"],
+  "action": {
+    "default_title": "QueinB Worker Bee",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
